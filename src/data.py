@@ -198,6 +198,41 @@ def build_indexes(output, sources):
     return manifest_rows
 
 
+
+def package_dataset(output, sources):
+    """Create portable ZIP64 parts, each containing at most 100 complete songs."""
+    destination = output.parent / (output.name + '_archives')
+    destination.mkdir(exist_ok=True)
+    ordered = sorted(sources, key=lambda row: (row['corpus'], row['split'], row['song_id']))
+    parts = []
+    for batch_index, start in enumerate(range(0, len(ordered), 100), 1):
+        batch = ordered[start:start + 100]
+        archive_path = destination / f'melodysim5_part_{batch_index:02d}.zip'
+        if not archive_path.exists():
+            pending = archive_path.with_suffix('.partial')
+            with zipfile.ZipFile(pending, 'w', zipfile.ZIP_DEFLATED,
+                                 compresslevel=1, allowZip64=True) as archive:
+                for source in batch:
+                    folder = output / source['split'] / source['song_id']
+                    for path in sorted(folder.rglob('*')):
+                        if path.is_file():
+                            archive.write(path, path.relative_to(output))
+            with zipfile.ZipFile(pending) as archive:
+                bad = archive.testzip()
+                if bad:
+                    raise ValueError(f'ZIP integrity check failed: {bad}')
+            pending.replace(archive_path)
+        parts.append(dict(file=archive_path.name, bytes=archive_path.stat().st_size,
+                          sha256=sha256(archive_path), songs=[row['song_id'] for row in batch]))
+    with zipfile.ZipFile(destination / 'metadata.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(output.iterdir()):
+            if path.is_file() and not path.name.startswith('.'):
+                archive.write(path, path.name)
+        archive.write(Path(__file__), 'src/data.py')
+    (destination / 'archive_index.json').write_text(json.dumps(parts, indent=2))
+    print(f'Packaged {len(parts)} audio ZIP parts and metadata.zip in {destination}', flush=True)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workspace', type=Path, default=Path('data/build'))
@@ -241,7 +276,7 @@ def main(argv=None):
                   full_length_versions=len(sources) * (NUM_VARIANTS + 1), audio_clips=len(clips),
                   upstream_commit=UPSTREAM_COMMIT, soundfont_sha256=sha256(args.soundfont),
                   soundfont_name=args.soundfont.name, label_semantics={'1': 'similar', '0': 'different'},
-                  historical_originals_reconstructed=True,
+                  all_versions_newly_generated=True,
                   caveats=['Historical 1568-song selection and random states are unavailable.',
                            'All 1710 non-omitted Slakh-redux sources are used instead.',
                            'Originals and five variants are newly synthesized from MIDI.',
@@ -251,6 +286,7 @@ def main(argv=None):
                            'No new listening study or human melody-track audit has been performed.'])
     (output / 'build_report.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2), flush=True)
+    package_dataset(output, sources)
 
 
 if __name__ == '__main__':
