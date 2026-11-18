@@ -1,6 +1,27 @@
+# Python
 __pycache__/
+*.py[cod]
 .ipynb_checkpoints/
-data/raw/
-data/processed/
+
+# Virtual environment
+.venv/
+venv/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Data: raw audio in data/raw/ IS versioned on GitHub.
+# Anything we can regenerate from it (features, embeddings, caches) is not.
+data/processed/*
+!data/processed/.gitkeep
+
+# Model checkpoints and large intermediate files
+*.pt
+*.pth
+*.ckpt
 *.npz
+*.npy
 *.pkl
