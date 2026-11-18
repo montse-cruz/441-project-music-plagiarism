@@ -48,7 +48,6 @@ git config --global user.email "you@example.com"
 2. Open VS Code, click the **Extensions** icon in the left sidebar
    (or `Ctrl+Shift+X` / `Cmd+Shift+X`) and install:
    - **Python** (by Microsoft)
-   - **Jupyter** (by Microsoft)
 
 ## 5. Clone the project
 
@@ -103,8 +102,6 @@ This downloads PyTorch and other libraries and can take several minutes.
 
 1. `Ctrl+Shift+P` → **Python: Select Interpreter**.
 2. Choose the one that shows `.venv` (e.g. `Python 3.12.x ('.venv')`).
-3. In any notebook (`.ipynb`), click **Select Kernel** (top right) and choose
-   the same `.venv` interpreter.
 
 ## 9. Check everything works
 
@@ -130,8 +127,8 @@ You can also do all of this from the **Source Control** tab in VS Code
 
 Tips to avoid conflicts:
 - Pull before you start working, and push when you finish.
-- Avoid two people editing the same notebook at the same time. Notebooks are
-  hard to merge; coordinate in the group chat.
+- Avoid two people editing the same file at the same time; coordinate in the
+  group chat.
 - If `requirements.txt` changes after a pull, run `pip install -r requirements.txt` again.
 
 ## Project structure
@@ -139,7 +136,6 @@ Tips to avoid conflicts:
 ```
 data/raw/          audio dataset (WAV files, versioned on GitHub)
 data/processed/    generated features/embeddings (NOT on GitHub, regenerate locally)
-notebooks/         exploration and experiments
 src/data.py        load audio, build pairs, train/val/test split
 src/features.py    audio -> embeddings (pretrained MERT encoder)
 src/model.py       our similarity model
@@ -157,5 +153,4 @@ imports between files in `src/` work.
 |---|---|
 | `python` is not recognized (Windows) | Reinstall Python and check **"Add python.exe to PATH"**, then restart VS Code. |
 | `ModuleNotFoundError` | Your `.venv` isn't active, or VS Code is using another interpreter. Redo steps 6 and 8. |
-| Notebook can't find libraries | Select the `.venv` kernel in the notebook (step 8.3). |
 | `git push` rejected | Someone pushed before you. Run `git pull`, fix any conflicts, then push again. |
