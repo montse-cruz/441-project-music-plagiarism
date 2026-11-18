@@ -1,0 +1,8 @@
+pretty_midi
+mido
+numpy
+pandas
+scikit-learn
+torch
+tslearn
+matplotlib
