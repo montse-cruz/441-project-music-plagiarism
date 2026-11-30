@@ -1,0 +1,142 @@
+﻿pair_id,label,kind,original_title,original_artist,new_title,new_artist,midi_a,wav_a,midi_b,wav_b,source_start_sec_a,source_end_sec_a,notes_a,match_start_in_clip_a,match_end_in_clip_a,source_start_sec_b,source_end_sec_b,notes_b,match_start_in_clip_b,match_end_in_clip_b,shared_run_check,old_id
+001,1,positive,Forget Me Nots,Patrice Rushen,Men in Black,Will Smith,midi/001_a.mid,wav/001_a.wav,midi/001_b.mid,wav/001_b.wav,114.0,134.0,75,0,17.48,214.17,234.17,74,0,18.22,33,T44
+002,1,positive,Let's Dance,David Bowie,Been Around the World,Puff Daddy,midi/002_a.mid,wav/002_a.wav,midi/002_b.mid,wav/002_b.wav,31.94,51.94,44,0,20.0,81.11,101.11,43,0,20.0,9,T25
+003,0,negative_random,Land of Confusion,Genesis,Changes,2Pac,midi/003_a.mid,wav/003_a.wav,midi/003_b.mid,wav/003_b.wav,77.07,97.07,27,0.9,15.25,75.88,95.88,30,5.2,14.8,7,N73
+004,1,positive,Super Freak,Rick James,U Can't Touch This,MC Hammer,midi/004_a.mid,wav/004_a.wav,midi/004_b.mid,wav/004_b.wav,4.09,24.09,45,0,20.0,7.57,27.57,46,0,20.0,44,T19
+005,1,positive,Bad,Michael Jackson,Fat,"""Weird Al"" Yankovic",midi/005_a.mid,wav/005_a.wav,midi/005_b.mid,wav/005_b.wav,125.83,145.83,60,0,20.0,100.95,120.95,70,0.32,20.0,14,T09
+006,0,negative_hard,Canon in D,Johann Pachelbel,Angel,Shaggy feat. Rayvon,midi/006_a.mid,wav/006_a.wav,midi/006_b.mid,wav/006_b.wav,112.0,132.0,53,9.5,17.0,46.88,66.88,70,7.41,12.59,9,N54
+007,0,negative_random,Lola,The Kinks,Surfin' USA,The Beach Boys,midi/007_a.mid,wav/007_a.wav,midi/007_b.mid,wav/007_b.wav,17.7,37.7,100,4.21,9.75,25.88,45.88,107,4.87,10.5,8,N23
+008,0,negative_hard,Dragostea Din Tei,O-Zone,Jurassic Park,"""Weird Al"" Yankovic",midi/008_a.mid,wav/008_a.wav,midi/008_b.mid,wav/008_b.wav,170.99,190.99,52,0.02,7.75,43.34,63.34,38,4.34,15.66,13,N80
+009,0,negative_random,Take On Me,a-ha,Stan,Eminem feat. Dido,midi/009_a.mid,wav/009_a.wav,midi/009_b.mid,wav/009_b.wav,47.29,67.29,28,0.07,4.5,161.34,181.34,63,0.02,2.5,7,N03
+010,1,positive,Minuet in G,Christian Petzold (Bach 음악 수첩),A Lover's Concerto,The Toys,midi/010_a.mid,wav/010_a.wav,midi/010_b.mid,wav/010_b.wav,4.84,24.84,59,0,20.0,6.05,26.05,56,0,20.0,11,T28
+011,0,negative_hard,Bad,Michael Jackson,I Believe in Father Christmas,Greg Lake,midi/011_a.mid,wav/011_a.wav,midi/011_b.mid,wav/011_b.wav,172.1,192.1,59,0.53,7.0,137.5,157.5,48,1.24,13.0,9,N18
+012,1,positive,In Bloom,Nirvana,Panini,Lil Nas X,midi/012_a.mid,wav/012_a.wav,midi/012_b.mid,wav/012_b.wav,45.0,65.0,35,1.2,16.5,31.2,51.2,33,7.2,20.0,19,T42
+013,0,negative_random,Blue Monday,New Order,The Time (Dirty Bit),The Black Eyed Peas,midi/013_a.mid,wav/013_a.wav,midi/013_b.mid,wav/013_b.wav,63.7,83.7,89,0,20.0,228.72,248.72,86,0,20.0,0,N43
+014,0,negative_random,Abracadabra,Steve Miller Band,Wild Wild West,Will Smith,midi/014_a.mid,wav/014_a.wav,midi/014_b.mid,wav/014_b.wav,130.01,150.01,40,0,20.0,23.38,43.38,96,0.13,7.5,14,N85
+015,0,negative_hard,Angel of the Morning,"Juice Newton (song by Chip Taylor, 1967)",Shut Up and Drive,Rihanna,midi/015_a.mid,wav/015_a.wav,midi/015_b.mid,wav/015_b.wav,93.59,113.59,34,1.21,8.0,41.83,61.83,60,6.89,10.5,10,N10
+016,0,negative_hard,Super Freak,Rick James,Hung Up,Madonna,midi/016_a.mid,wav/016_a.wav,midi/016_b.mid,wav/016_b.wav,61.82,81.82,25,0,4.66,43.58,63.58,166,8.74,11.25,0,N38
+017,1,positive,Don't Stand So Close to Me,The Police,Money for Nothing,Dire Straits,midi/017_a.mid,wav/017_a.wav,midi/017_b.mid,wav/017_b.wav,105.97,125.97,35,0,20.0,384.18,404.18,35,0,20.0,34,T45
+018,0,negative_hard,Between the Sheets,The Isley Brothers,SOS,Rihanna,midi/018_a.mid,wav/018_a.wav,midi/018_b.mid,wav/018_b.wav,161.1,181.1,48,0.15,5.75,97.97,117.97,71,7.53,11.25,7,N64
+019,0,negative_hard,Smells Like Teen Spirit,Nirvana,A Lover's Concerto,The Toys,midi/019_a.mid,wav/019_a.wav,midi/019_b.mid,wav/019_b.wav,33.0,53.0,42,3.5,7.25,15.04,35.04,54,10.07,12.5,8,N16
+020,1,positive,Kashmir,Led Zeppelin,Come with Me,Puff Daddy,midi/020_a.mid,wav/020_a.wav,midi/020_b.mid,wav/020_b.wav,46.06,66.06,51,0,20.0,36.53,56.53,51,0,20.0,25,T24
+021,1,positive,Dance of the Hours,Amilcare Ponchielli,"Hello Muddah, Hello Fadduh",Allan Sherman,midi/021_a.mid,wav/021_a.wav,midi/021_b.mid,wav/021_b.wav,5.0,25.0,48,0,11.57,6.0,26.0,59,0,9.75,7,T36
+022,0,negative_hard,Don't Stand So Close to Me,The Police,Gettin' Jiggy wit It,Will Smith,midi/022_a.mid,wav/022_a.wav,midi/022_b.mid,wav/022_b.wav,184.99,204.99,31,0.39,19.6,54.84,74.84,36,0.84,19.17,6,N84
+023,0,negative_random,Lambada,Kaoma,Pump It,The Black Eyed Peas,midi/023_a.mid,wav/023_a.wav,midi/023_b.mid,wav/023_b.wav,1.22,21.22,59,2.98,7.9,62.75,82.75,43,10.66,15.25,0,N45
+024,1,positive,I Think We're Alone Now,Tommy James and the Shondells,I Think I'm a Clone Now,"""Weird Al"" Yankovic",midi/024_a.mid,wav/024_a.wav,midi/024_b.mid,wav/024_b.wav,20.24,40.24,65,0,20.0,21.54,41.54,62,0,20.0,12,T11
+025,0,negative_hard,Thank You,Dido,I Don't Wanna Wait,David Guetta & OneRepublic,midi/025_a.mid,wav/025_a.wav,midi/025_b.mid,wav/025_b.wav,119.71,139.71,32,0.16,11.5,99.72,119.72,49,2.68,7.25,6,N02
+026,0,negative_hard,I Wish,Stevie Wonder,Angel,Shaggy feat. Rayvon,midi/026_a.mid,wav/026_a.wav,midi/026_b.mid,wav/026_b.wav,26.01,46.01,72,15.04,20.0,6.34,26.34,25,2.23,17.77,5,N92
+027,0,negative_hard,Blue Monday,New Order,Jurassic Park,"""Weird Al"" Yankovic",midi/027_a.mid,wav/027_a.wav,midi/027_b.mid,wav/027_b.wav,182.8,202.8,44,4.64,15.36,149.67,169.67,52,1.85,9.0,3,N44
+028,0,negative_random,Minuet in G,Christian Petzold (Bach 음악 수첩),U Can't Touch This,MC Hammer,midi/028_a.mid,wav/028_a.wav,midi/028_b.mid,wav/028_b.wav,85.73,105.73,50,11.39,13.86,22.16,42.16,12,0.95,19.05,6,N51
+029,0,negative_random,Sweet Little Sixteen,Chuck Berry,On the Floor,Jennifer Lopez,midi/029_a.mid,wav/029_a.wav,midi/029_b.mid,wav/029_b.wav,69.27,89.27,30,4.39,10.5,99.61,119.61,75,15.31,17.75,0,N39
+030,0,negative_hard,Take On Me,a-ha,Hung Up,Madonna,midi/030_a.mid,wav/030_a.wav,midi/030_b.mid,wav/030_b.wav,152.22,172.22,96,3.05,17.34,188.1,208.1,89,0.07,19.5,7,N04
+031,1,positive,Achy Breaky Heart,Billy Ray Cyrus (song by Don Von Tress),Achy Breaky Song,"""Weird Al"" Yankovic",midi/031_a.mid,wav/031_a.wav,midi/031_b.mid,wav/031_b.wav,38.06,58.06,46,0.45,16.75,37.46,57.46,53,3.41,19.5,4,T10
+032,0,negative_random,Bad,Michael Jackson,Pump It,The Black Eyed Peas,midi/032_a.mid,wav/032_a.wav,midi/032_b.mid,wav/032_b.wav,184.75,204.75,54,9.2,11.75,102.94,122.94,11,0,20.0,8,N93
+033,1,positive,Blue Monday,New Order,Shut Up and Drive,Rihanna,midi/033_a.mid,wav/033_a.wav,midi/033_b.mid,wav/033_b.wav,34.88,54.88,133,3.34,16.66,52.73,72.73,82,0,20.0,0,T22
+034,0,negative_hard,Super Freak,Rick James,Yoda,"""Weird Al"" Yankovic",midi/034_a.mid,wav/034_a.wav,midi/034_b.mid,wav/034_b.wav,61.82,81.82,25,0.68,3.41,85.97,105.97,72,5.09,8.25,0,N99
+035,0,negative_hard,Tom's Diner,Suzanne Vega,Wild Wild West,Will Smith,midi/035_a.mid,wav/035_a.wav,midi/035_b.mid,wav/035_b.wav,64.3,84.3,68,7.85,20.0,146.28,166.28,95,3.89,13.5,4,N08
+036,0,negative_random,Let's Dance,David Bowie,Stan,Eminem feat. Dido,midi/036_a.mid,wav/036_a.wav,midi/036_b.mid,wav/036_b.wav,159.63,179.63,33,16.38,19.75,203.44,223.44,90,15.95,18.5,0,N49
+037,1,positive,Troika,Sergei Prokofiev,I Believe in Father Christmas,Greg Lake,midi/037_a.mid,wav/037_a.wav,midi/037_b.mid,wav/037_b.wav,80.58,100.58,69,0,20.0,155.83,175.83,56,0,20.0,34,T35
+038,1,positive,And the Beat Goes On,The Whispers,Miami,Will Smith,midi/038_a.mid,wav/038_a.wav,midi/038_b.mid,wav/038_b.wav,110.62,130.62,76,0.14,18.0,118.16,138.16,65,0.74,20.0,8,T16
+039,0,negative_hard,Lambada,Kaoma,Eat It,"""Weird Al"" Yankovic",midi/039_a.mid,wav/039_a.wav,midi/039_b.mid,wav/039_b.wav,1.26,21.26,58,8.94,17.25,105.83,125.83,56,0.9,7.0,5,N46
+040,1,positive,Lambada,Kaoma,On the Floor,Jennifer Lopez,midi/040_a.mid,wav/040_a.wav,midi/040_b.mid,wav/040_b.wav,1.22,21.22,59,0.46,11.74,1.35,21.35,36,0.51,13.31,16,T23
+041,0,negative_hard,In Bloom,Nirvana,Angel,Shaggy feat. Rayvon,midi/041_a.mid,wav/041_a.wav,midi/041_b.mid,wav/041_b.wav,5.71,25.71,61,9.89,19.25,153.14,173.14,81,0.43,10.25,0,N78
+042,0,negative_random,Shape of My Heart,Sting,I Believe in Father Christmas,Greg Lake,midi/042_a.mid,wav/042_a.wav,midi/042_b.mid,wav/042_b.wav,140.34,160.34,26,5.38,19.5,56.38,76.38,38,5.36,14.64,10,N55
+043,1,positive,Canon in D,Johann Pachelbel,Christmas Canon,Trans-Siberian Orchestra,midi/043_a.mid,wav/043_a.wav,midi/043_b.mid,wav/043_b.wav,105.5,125.5,94,5.5,14.5,2.05,22.05,83,1.25,11.25,26,T49
+044,0,negative_random,Angel of the Morning,"Juice Newton (song by Chip Taylor, 1967)",Gettin' Jiggy wit It,Will Smith,midi/044_a.mid,wav/044_a.wav,midi/044_b.mid,wav/044_b.wav,97.41,117.41,34,0.99,10.5,127.02,147.02,94,1.99,5.75,0,N09
+045,1,positive,He's the Greatest Dancer,Sister Sledge,Gettin' Jiggy wit It,Will Smith,midi/045_a.mid,wav/045_a.wav,midi/045_b.mid,wav/045_b.wav,3.19,23.19,59,0,20.0,3.44,23.44,65,0,20.0,8,T17
+046,1,positive,Canon in D,Johann Pachelbel,C U When U Get There,Coolio,midi/046_a.mid,wav/046_a.wav,midi/046_b.mid,wav/046_b.wav,72.36,92.36,94,0,20.0,201.33,221.33,100,1.34,20.0,55,T29
+047,0,negative_hard,Mission Impossible,Lalo Schifrin,Smells Like Nirvana,"""Weird Al"" Yankovic",midi/047_a.mid,wav/047_a.wav,midi/047_b.mid,wav/047_b.wav,2.54,22.54,66,0.08,1.68,142.22,162.22,44,6.23,14.75,0,N60
+048,0,negative_hard,Beat It,Michael Jackson,Gettin' Jiggy wit It,Will Smith,midi/048_a.mid,wav/048_a.wav,midi/048_b.mid,wav/048_b.wav,67.1,87.1,44,5.63,13.75,50.31,70.31,46,5.37,20.0,8,N14
+049,1,positive,Sweet Little Sixteen,Chuck Berry,Surfin' USA,The Beach Boys,midi/049_a.mid,wav/049_a.wav,midi/049_b.mid,wav/049_b.wav,4.21,24.21,55,0,12.47,4.23,24.23,50,0,12.67,10,T20
+050,1,positive,MacArthur Park,Richard Harris (song by Jimmy Webb),Jurassic Park,"""Weird Al"" Yankovic",midi/050_a.mid,wav/050_a.wav,midi/050_b.mid,wav/050_b.wav,302.99,322.99,55,0,20.0,139.43,159.43,55,0,20.0,37,T13
+051,1,positive,Every Breath You Take,The Police,I'll Be Missing You,Puff Daddy,midi/051_a.mid,wav/051_a.wav,midi/051_b.mid,wav/051_b.wav,9.29,29.3,77,0,20.0,40.88,60.88,73,0,20.0,16,T15
+052,1,positive,Mission Impossible,Lalo Schifrin,Take a Look Around,Limp Bizkit,midi/052_a.mid,wav/052_a.wav,midi/052_b.mid,wav/052_b.wav,11.78,31.78,51,0,20.0,212.0,232.0,57,4.6,20.0,29,T32
+053,0,negative_random,Canon in D,Johann Pachelbel,Hung Up,Madonna,midi/053_a.mid,wav/053_a.wav,midi/053_b.mid,wav/053_b.wav,38.69,58.69,59,7.94,8.75,147.76,167.76,37,5.88,12.5,4,N87
+054,0,negative_hard,Achy Breaky Heart,Billy Ray Cyrus (song by Don Von Tress),A Lover's Concerto,The Toys,midi/054_a.mid,wav/054_a.wav,midi/054_b.mid,wav/054_b.wav,104.44,124.44,44,10.04,13.25,35.95,55.95,51,15.79,20.0,7,N20
+055,0,negative_hard,Every Breath You Take,The Police,I Believe in Father Christmas,Greg Lake,midi/055_a.mid,wav/055_a.wav,midi/055_b.mid,wav/055_b.wav,17.47,37.47,76,12.53,20.0,15.34,35.34,34,1.88,18.12,7,N30
+056,1,positive,Between the Sheets,The Isley Brothers,Big Poppa,The Notorious B.I.G.,midi/056_a.mid,wav/056_a.wav,midi/056_b.mid,wav/056_b.wav,2.0,22.0,45,2.38,17.26,3.71,23.71,30,0,20.0,25,T34
+057,0,negative_hard,Land of 1000 Dances,Wilson Pickett (song by Chris Kenner),Gettin' Jiggy wit It,Will Smith,midi/057_a.mid,wav/057_a.wav,midi/057_b.mid,wav/057_b.wav,88.0,108.0,73,14.5,20.0,33.27,53.27,102,15.53,19.5,7,N62
+058,0,negative_random,Forever Young,Alphaville,Jurassic Park,"""Weird Al"" Yankovic",midi/058_a.mid,wav/058_a.wav,midi/058_b.mid,wav/058_b.wav,158.96,178.96,37,6.51,10.75,43.34,63.34,38,7.66,12.34,8,N89
+059,1,positive,I Wish,Stevie Wonder,Wild Wild West,Will Smith,midi/059_a.mid,wav/059_a.wav,midi/059_b.mid,wav/059_b.wav,4.53,24.53,71,0,9.29,4.44,24.44,60,0,9.45,11,T52
+060,0,negative_random,Smells Like Teen Spirit,Nirvana,Eat It,"""Weird Al"" Yankovic",midi/060_a.mid,wav/060_a.wav,midi/060_b.mid,wav/060_b.wav,9.42,29.42,88,15.08,17.25,43.24,63.24,64,0.02,1.75,0,N15
+061,0,negative_random,Canon in D,Johann Pachelbel,The Time (Dirty Bit),The Black Eyed Peas,midi/061_a.mid,wav/061_a.wav,midi/061_b.mid,wav/061_b.wav,112.0,132.0,53,9.12,18.5,102.6,122.6,66,5.73,11.0,3,N53
+062,0,negative_hard,MacArthur Park,Richard Harris (song by Jimmy Webb),Eat It,"""Weird Al"" Yankovic",midi/062_a.mid,wav/062_a.wav,midi/062_b.mid,wav/062_b.wav,214.82,234.82,31,1.53,18.47,175.26,195.26,117,1.08,3.0,9,N26
+063,0,negative_random,MacArthur Park,Richard Harris (song by Jimmy Webb),Yoda,"""Weird Al"" Yankovic",midi/063_a.mid,wav/063_a.wav,midi/063_b.mid,wav/063_b.wav,299.4,319.4,48,13.33,19.75,6.55,26.55,70,3.8,10.56,15,N25
+064,0,negative_random,Kashmir,Led Zeppelin,Men in Black,Will Smith,midi/064_a.mid,wav/064_a.wav,midi/064_b.mid,wav/064_b.wav,23.49,43.49,39,5.39,16.0,193.82,213.82,67,6.53,15.25,3,N47
+065,1,positive,Ventura Highway,America,Someone to Call My Lover,Janet Jackson,midi/065_a.mid,wav/065_a.wav,midi/065_b.mid,wav/065_b.wav,187.7,207.7,56,0,20.0,75.06,95.06,63,0,20.0,8,T18
+066,0,negative_hard,Blue Monday,New Order,I Believe in Father Christmas,Greg Lake,midi/066_a.mid,wav/066_a.wav,midi/066_b.mid,wav/066_b.wav,129.22,149.22,39,0.47,10.5,32.68,52.68,38,4.54,15.46,8,N98
+067,1,positive,The Way It Is,Bruce Hornsby and the Range,Changes,2Pac,midi/067_a.mid,wav/067_a.wav,midi/067_b.mid,wav/067_b.wav,118.71,138.71,28,3.34,18.5,146.41,166.41,30,1.02,15.75,23,T37
+068,0,negative_random,Barbie Girl,Aqua,Stan,Eminem feat. Dido,midi/068_a.mid,wav/068_a.wav,midi/068_b.mid,wav/068_b.wav,65.95,85.95,122,0.24,2.0,5.46,25.46,56,8.44,11.55,8,N71
+069,1,positive,Take On Me,a-ha,Feel This Moment,Pitbull feat. Christina Aguilera,midi/069_a.mid,wav/069_a.wav,midi/069_b.mid,wav/069_b.wav,15.68,35.68,73,2.84,19.5,41.84,61.84,69,0,20.0,35,T02
+070,0,negative_hard,Minuet in G,Christian Petzold (Bach 음악 수첩),I Don't Wanna Wait,David Guetta & OneRepublic,midi/070_a.mid,wav/070_a.wav,midi/070_b.mid,wav/070_b.wav,85.73,105.73,50,12.87,19.98,172.86,192.86,56,15.49,20.0,4,N52
+071,0,negative_hard,Gimme Gimme Gimme,ABBA,Yoda,"""Weird Al"" Yankovic",midi/071_a.mid,wav/071_a.wav,midi/071_b.mid,wav/071_b.wav,145.75,165.75,100,3.38,16.62,47.96,67.96,64,0,20.0,0,N28
+072,1,positive,Land of Confusion,Genesis,This Is the World We Live In,Alcazar,midi/072_a.mid,wav/072_a.wav,midi/072_b.mid,wav/072_b.wav,244.5,264.5,12,0,20.0,57.2,77.2,12,0,20.0,11,T40
+073,0,negative_random,Land of 1000 Dances,Wilson Pickett (song by Chris Kenner),Feel This Moment,Pitbull feat. Christina Aguilera,midi/073_a.mid,wav/073_a.wav,midi/073_b.mid,wav/073_b.wav,108.52,128.52,66,1.29,4.25,55.36,75.36,35,9.62,12.0,0,N61
+074,0,negative_hard,Forget Me Nots,Patrice Rushen,I Don't Wanna Wait,David Guetta & OneRepublic,midi/074_a.mid,wav/074_a.wav,midi/074_b.mid,wav/074_b.wav,114.0,134.0,75,7.04,12.26,99.58,119.58,49,2.69,10.5,4,N82
+075,0,negative_hard,Let's Dance,David Bowie,SOS,Rihanna,midi/075_a.mid,wav/075_a.wav,midi/075_b.mid,wav/075_b.wav,159.91,179.91,34,13.72,20.0,5.82,25.82,57,4.78,15.08,7,N50
+076,1,positive,Forever Young,Alphaville,Young Forever,Jay-Z feat. Mr Hudson,midi/076_a.mid,wav/076_a.wav,midi/076_b.mid,wav/076_b.wav,53.82,73.82,44,0,20.0,49.22,69.22,42,0,20.0,30,T50
+077,0,negative_hard,Tainted Love,Soft Cell,Achy Breaky Song,"""Weird Al"" Yankovic",midi/077_a.mid,wav/077_a.wav,midi/077_b.mid,wav/077_b.wav,44.71,64.71,49,0.15,20.0,74.66,94.66,62,5.07,20.0,0,N42
+078,0,negative_hard,Forever Young,Alphaville,Fat,"""Weird Al"" Yankovic",midi/078_a.mid,wav/078_a.wav,midi/078_b.mid,wav/078_b.wav,122.13,142.13,49,1.9,14.0,38.66,58.66,69,2.48,10.75,9,N90
+079,0,negative_hard,Shape of My Heart,Sting,Eat It,"""Weird Al"" Yankovic",midi/079_a.mid,wav/079_a.wav,midi/079_b.mid,wav/079_b.wav,86.42,106.42,32,11.78,19.25,176.12,196.12,119,0.37,1.25,7,N56
+080,1,positive,Tom's Diner,Suzanne Vega,Centuries,Fall Out Boy,midi/080_a.mid,wav/080_a.wav,midi/080_b.mid,wav/080_b.wav,0.6,20.6,67,0,7.8,170.74,190.74,39,11.31,20.0,16,T04
+081,1,positive,Angel of the Morning,"Juice Newton (song by Chip Taylor, 1967)",Angel,Shaggy feat. Rayvon,midi/081_a.mid,wav/081_a.wav,midi/081_b.mid,wav/081_b.wav,30.8,50.8,46,2.8,17.2,198.85,218.85,46,0.08,16.75,14,T05
+082,0,negative_random,Dragostea Din Tei,O-Zone,Shut Up and Drive,Rihanna,midi/082_a.mid,wav/082_a.wav,midi/082_b.mid,wav/082_b.wav,127.44,147.44,43,0.2,19.81,68.83,88.83,64,5.15,14.85,10,N79
+083,0,negative_hard,He's the Greatest Dancer,Sister Sledge,Wild Wild West,Will Smith,midi/083_a.mid,wav/083_a.wav,midi/083_b.mid,wav/083_b.wav,8.71,28.71,42,3.9,15.25,57.72,77.72,48,5.61,19.25,14,N34
+084,1,positive,I Will Survive,Gloria Gaynor,Supreme,Robbie Williams,midi/084_a.mid,wav/084_a.wav,midi/084_b.mid,wav/084_b.wav,176.84,196.84,100,2.49,19.25,134.88,154.88,103,1.22,18.78,34,T31
+085,0,negative_random,I Will Survive,Gloria Gaynor,Centuries,Fall Out Boy,midi/085_a.mid,wav/085_a.wav,midi/085_b.mid,wav/085_b.wav,15.46,35.46,52,10.24,20.0,20.76,40.76,55,4.47,17.0,0,N57
+086,0,negative_random,Bad,Michael Jackson,Supreme,Robbie Williams,midi/086_a.mid,wav/086_a.wav,midi/086_b.mid,wav/086_b.wav,50.95,70.95,36,12.21,19.75,62.89,82.89,26,7.21,17.5,8,N17
+087,0,negative_random,Thank You,Dido,This Is the World We Live In,Alcazar,midi/087_a.mid,wav/087_a.wav,midi/087_b.mid,wav/087_b.wav,83.06,103.06,50,0.37,3.75,66.68,86.68,41,13.72,18.75,7,N01
+088,0,negative_hard,Beat It,Michael Jackson,Someone to Call My Lover,Janet Jackson,midi/088_a.mid,wav/088_a.wav,midi/088_b.mid,wav/088_b.wav,42.93,62.93,67,0.04,5.75,38.84,58.84,61,6.87,12.75,5,N100
+089,0,negative_random,And the Beat Goes On,The Whispers,This Is the World We Live In,Alcazar,midi/089_a.mid,wav/089_a.wav,midi/089_b.mid,wav/089_b.wav,47.31,67.31,70,2.17,7.5,82.56,102.56,82,6.36,7.64,5,N31
+090,1,positive,Shape of My Heart,Sting,Shape,Sugababes,midi/090_a.mid,wav/090_a.wav,midi/090_b.mid,wav/090_b.wav,150.01,170.01,59,0,20.0,142.07,162.07,60,0,20.0,44,T30
+091,0,negative_random,Dance of the Hours,Amilcare Ponchielli,I Think I'm a Clone Now,"""Weird Al"" Yankovic",midi/091_a.mid,wav/091_a.wav,midi/091_b.mid,wav/091_b.wav,34.98,54.98,52,3.42,7.69,19.19,39.19,62,4.81,8.5,8,N67
+092,0,negative_random,Forget Me Nots,Patrice Rushen,A Lover's Concerto,The Toys,midi/092_a.mid,wav/092_a.wav,midi/092_b.mid,wav/092_b.wav,114.0,134.0,75,7.04,8.74,35.95,55.95,51,15.59,20.0,3,N95
+093,0,negative_hard,Barbie Girl,Aqua,C U When U Get There,Coolio,midi/093_a.mid,wav/093_a.wav,midi/093_b.mid,wav/093_b.wav,99.83,119.83,32,0,20.0,201.33,221.33,100,9.67,16.17,6,N72
+094,0,negative_hard,Canon in D,Johann Pachelbel,Eat It,"""Weird Al"" Yankovic",midi/094_a.mid,wav/094_a.wav,midi/094_b.mid,wav/094_b.wav,0.5,20.5,13,2.5,17.5,175.32,195.32,117,0.93,1.75,5,N88
+095,0,negative_random,Gimme Gimme Gimme,ABBA,Feel This Moment,Pitbull feat. Christina Aguilera,midi/095_a.mid,wav/095_a.wav,midi/095_b.mid,wav/095_b.wav,56.77,76.77,41,2.19,17.81,119.5,139.5,34,0.04,19.97,0,N27
+096,0,negative_random,Tainted Love,Soft Cell,Come with Me,Puff Daddy,midi/096_a.mid,wav/096_a.wav,midi/096_b.mid,wav/096_b.wav,44.71,64.71,49,0.7,20.0,157.5,177.5,72,2.31,14.25,0,N41
+097,0,negative_random,Between the Sheets,The Isley Brothers,C U When U Get There,Coolio,midi/097_a.mid,wav/097_a.wav,midi/097_b.mid,wav/097_b.wav,69.57,89.57,64,0.05,4.0,199.69,219.69,23,2.98,11.25,12,N63
+098,0,negative_random,Troika,Sergei Prokofiev,A Lover's Concerto,The Toys,midi/098_a.mid,wav/098_a.wav,midi/098_b.mid,wav/098_b.wav,9.54,29.54,63,0.63,4.75,35.95,55.95,51,11.87,19.22,4,N65
+099,0,negative_random,I Think We're Alone Now,Tommy James and the Shondells,Take a Look Around,Limp Bizkit,midi/099_a.mid,wav/099_a.wav,midi/099_b.mid,wav/099_b.wav,16.17,36.17,62,6.12,18.5,219.08,239.08,83,12.67,18.75,0,N21
+100,0,negative_hard,Misirlou,traditional / Dick Dale version,C U When U Get There,Coolio,midi/100_a.mid,wav/100_a.wav,midi/100_b.mid,wav/100_b.wav,53.28,73.28,41,9.01,17.25,61.71,81.71,51,1.25,12.25,5,N12
+101,0,negative_hard,Land of Confusion,Genesis,Jurassic Park,"""Weird Al"" Yankovic",midi/101_a.mid,wav/101_a.wav,midi/101_b.mid,wav/101_b.wav,67.47,87.47,155,7.92,16.25,147.23,167.23,71,0.98,16.5,0,N74
+102,1,positive,(I've Had) The Time of My Life,Bill Medley & Jennifer Warnes,The Time (Dirty Bit),The Black Eyed Peas,midi/102_a.mid,wav/102_a.wav,midi/102_b.mid,wav/102_b.wav,11.91,31.91,43,0,20.0,132.61,152.61,50,0.7,19.3,31,T03
+103,1,positive,Smells Like Teen Spirit,Nirvana,Smells Like Nirvana,"""Weird Al"" Yankovic",midi/103_a.mid,wav/103_a.wav,midi/103_b.mid,wav/103_b.wav,97.62,117.62,42,0,20.0,26.33,46.33,44,0,20.0,21,T08
+104,0,negative_random,Tom's Diner,Suzanne Vega,Fat,"""Weird Al"" Yankovic",midi/104_a.mid,wav/104_a.wav,midi/104_b.mid,wav/104_b.wav,59.3,79.3,67,10.6,16.75,100.68,120.68,69,4.23,10.75,7,N07
+105,0,negative_hard,Kashmir,Led Zeppelin,Gettin' Jiggy wit It,Will Smith,midi/105_a.mid,wav/105_a.wav,midi/105_b.mid,wav/105_b.wav,252.69,272.69,24,3.06,16.94,168.49,188.49,46,8.39,20.0,7,N48
+106,0,negative_random,Achy Breaky Heart,Billy Ray Cyrus (song by Don Von Tress),Someone to Call My Lover,Janet Jackson,midi/106_a.mid,wav/106_a.wav,midi/106_b.mid,wav/106_b.wav,150.0,170.0,47,10.73,15.23,209.01,229.01,53,11.17,16.5,6,N19
+107,0,negative_random,The Way It Is,Bruce Hornsby and the Range,Yoda,"""Weird Al"" Yankovic",midi/107_a.mid,wav/107_a.wav,midi/107_b.mid,wav/107_b.wav,101.59,121.59,49,10.23,15.75,15.43,35.43,58,5.06,9.5,7,N69
+108,0,negative_hard,Blue (Da Ba Dee),Eiffel 65,Hung Up,Madonna,midi/108_a.mid,wav/108_a.wav,midi/108_b.mid,wav/108_b.wav,63.84,83.84,43,0,20.0,50.78,70.78,166,7.18,12.81,0,N76
+109,0,negative_random,Beat It,Michael Jackson,Shape,Sugababes,midi/109_a.mid,wav/109_a.wav,midi/109_b.mid,wav/109_b.wav,175.14,195.14,162,0.24,1.0,116.24,136.24,13,0.94,16.25,3,N13
+110,0,negative_random,Ventura Highway,America,Men in Black,Will Smith,midi/110_a.mid,wav/110_a.wav,midi/110_b.mid,wav/110_b.wav,67.92,87.92,44,2.94,14.0,4.57,24.57,25,1.69,19.0,5,N35
+111,0,negative_hard,Abracadabra,Steve Miller Band,SOS,Rihanna,midi/111_a.mid,wav/111_a.wav,midi/111_b.mid,wav/111_b.wav,18.54,38.54,42,0.38,16.75,46.94,66.94,50,2.76,16.5,9,N86
+112,0,negative_random,I Wish,Stevie Wonder,SOS,Rihanna,midi/112_a.mid,wav/112_a.wav,midi/112_b.mid,wav/112_b.wav,20.77,40.77,107,17.34,19.0,179.89,199.89,62,0.39,2.25,3,N91
+113,0,negative_random,Forget Me Nots,Patrice Rushen,Big Poppa,The Notorious B.I.G.,midi/113_a.mid,wav/113_a.wav,midi/113_b.mid,wav/113_b.wav,114.0,134.0,75,7.04,7.96,0.02,20.02,41,7.91,13.25,3,N81
+114,0,negative_random,Super Freak,Rick James,SOS,Rihanna,midi/114_a.mid,wav/114_a.wav,midi/114_b.mid,wav/114_b.wav,61.82,81.82,25,0,4.66,94.51,114.51,44,8.49,17.75,0,N37
+115,0,negative_random,Every Breath You Take,The Police,Fat,"""Weird Al"" Yankovic",midi/115_a.mid,wav/115_a.wav,midi/115_b.mid,wav/115_b.wav,138.55,158.55,53,7.57,20.0,11.59,31.59,33,1.3,20.0,14,N29
+116,0,negative_random,In Bloom,Nirvana,Money for Nothing,Dire Straits,midi/116_a.mid,wav/116_a.wav,midi/116_b.mid,wav/116_b.wav,231.32,251.32,37,0.34,9.5,306.74,326.74,33,1.99,5.75,7,N77
+117,1,positive,Thank You,Dido,Stan,Eminem feat. Dido,midi/117_a.mid,wav/117_a.wav,midi/117_b.mid,wav/117_b.wav,41.95,61.95,55,0,20.0,5.57,25.57,56,0,20.0,16,T01
+118,0,negative_random,Take On Me,a-ha,Eat It,"""Weird Al"" Yankovic",midi/118_a.mid,wav/118_a.wav,midi/118_b.mid,wav/118_b.wav,29.91,49.91,85,8.02,11.26,176.19,196.19,118,17.02,18.25,6,N94
+119,0,negative_random,Misirlou,traditional / Dick Dale version,Feel This Moment,Pitbull feat. Christina Aguilera,midi/119_a.mid,wav/119_a.wav,midi/119_b.mid,wav/119_b.wav,73.5,93.5,219,7.68,10.5,54.59,74.59,35,0.87,13.0,0,N11
+120,0,negative_hard,Sweet Little Sixteen,Chuck Berry,A Lover's Concerto,The Toys,midi/120_a.mid,wav/120_a.wav,midi/120_b.mid,wav/120_b.wav,5.67,25.67,31,0,18.77,29.47,49.47,93,6.4,11.5,8,N40
+121,0,negative_random,Blue (Da Ba Dee),Eiffel 65,Surfin' USA,The Beach Boys,midi/121_a.mid,wav/121_a.wav,midi/121_b.mid,wav/121_b.wav,33.48,53.48,43,0.24,16.75,28.75,48.75,45,0,18.92,0,N75
+122,0,negative_hard,I Will Survive,Gloria Gaynor,Feel This Moment,Pitbull feat. Christina Aguilera,midi/122_a.mid,wav/122_a.wav,midi/122_b.mid,wav/122_b.wav,25.29,45.29,54,9.66,17.0,41.64,61.64,68,4.95,11.0,9,N58
+123,0,negative_random,Don't Stand So Close to Me,The Police,Been Around the World,Puff Daddy,midi/123_a.mid,wav/123_a.wav,midi/123_b.mid,wav/123_b.wav,142.77,162.77,72,11.11,19.5,5.0,25.0,38,0,11.65,0,N96
+124,0,negative_hard,I Think We're Alone Now,Tommy James and the Shondells,I Believe in Father Christmas,Greg Lake,midi/124_a.mid,wav/124_a.wav,midi/124_b.mid,wav/124_b.wav,16.17,36.17,62,11.47,18.5,34.33,54.33,38,8.11,20.0,6,N22
+125,0,negative_hard,Lola,The Kinks,Jurassic Park,"""Weird Al"" Yankovic",midi/125_a.mid,wav/125_a.wav,midi/125_b.mid,wav/125_b.wav,53.91,73.91,52,2.73,9.75,150.01,170.01,51,0.29,5.0,9,N24
+126,0,negative_random,(I've Had) The Time of My Life,Bill Medley & Jennifer Warnes,On the Floor,Jennifer Lopez,midi/126_a.mid,wav/126_a.wav,midi/126_b.mid,wav/126_b.wav,179.79,199.79,63,0.56,18.0,204.38,224.38,54,0.05,18.5,4,N05
+127,1,positive,Land of 1000 Dances,Wilson Pickett (song by Chris Kenner),Here Comes the Hotstepper,Ini Kamoze,midi/127_a.mid,wav/127_a.wav,midi/127_b.mid,wav/127_b.wav,10.77,30.77,19,0,8.65,7.06,27.06,45,0,5.98,18,T33
+128,1,positive,Gimme Gimme Gimme,ABBA,Hung Up,Madonna,midi/128_a.mid,wav/128_a.wav,midi/128_b.mid,wav/128_b.wav,265.55,285.55,93,0,20.0,181.79,201.79,94,0,20.0,28,T14
+129,1,positive,Dragostea Din Tei,O-Zone,I Don't Wanna Wait,David Guetta & OneRepublic,midi/129_a.mid,wav/129_a.wav,midi/129_b.mid,wav/129_b.wav,65.45,85.45,52,1.05,10.25,63.0,83.0,52,3.0,15.0,18,T43
+130,0,negative_random,Don't Stand So Close to Me,The Police,Yoda,"""Weird Al"" Yankovic",midi/130_a.mid,wav/130_a.wav,midi/130_b.mid,wav/130_b.wav,33.23,53.23,36,7.35,18.13,2.01,22.01,63,6.44,13.56,6,N83
+131,1,positive,Tainted Love,Soft Cell,SOS,Rihanna,midi/131_a.mid,wav/131_a.wav,midi/131_b.mid,wav/131_b.wav,23.06,43.06,50,0.05,19.96,33.14,53.14,46,0,20.0,25,T21
+132,1,positive,Beat It,Michael Jackson,Eat It,"""Weird Al"" Yankovic",midi/132_a.mid,wav/132_a.wav,midi/132_b.mid,wav/132_b.wav,46.41,66.41,64,0,20.0,46.73,66.73,61,0,20.0,10,T07
+133,0,negative_hard,(I've Had) The Time of My Life,Bill Medley & Jennifer Warnes,Achy Breaky Song,"""Weird Al"" Yankovic",midi/133_a.mid,wav/133_a.wav,midi/133_b.mid,wav/133_b.wav,103.57,123.57,67,10.99,17.25,21.0,41.0,77,3.63,11.75,7,N06
+134,0,negative_hard,Ventura Highway,America,Centuries,Fall Out Boy,midi/134_a.mid,wav/134_a.wav,midi/134_b.mid,wav/134_b.wav,180.7,200.7,39,0,20.0,79.14,99.14,54,2.34,17.25,0,N97
+135,0,negative_hard,Ventura Highway,America,Supreme,Robbie Williams,midi/135_a.mid,wav/135_a.wav,midi/135_b.mid,wav/135_b.wav,172.33,192.33,44,0,20.0,125.48,145.48,87,8.41,18.5,0,N36
+136,0,negative_random,Mission Impossible,Lalo Schifrin,On the Floor,Jennifer Lopez,midi/136_a.mid,wav/136_a.wav,midi/136_b.mid,wav/136_b.wav,163.8,183.8,49,0,20.0,92.68,112.68,60,2.16,17.84,0,N59
+137,1,positive,Lola,The Kinks,Yoda,"""Weird Al"" Yankovic",midi/137_a.mid,wav/137_a.wav,midi/137_b.mid,wav/137_b.wav,48.55,68.55,62,0,20.0,8.03,28.03,59,0,20.0,16,T12
+138,1,positive,Abracadabra,Steve Miller Band,Houdini,Eminem,midi/138_a.mid,wav/138_a.wav,midi/138_b.mid,wav/138_b.wav,150.8,170.8,60,13.5,19.0,0.25,20.25,32,9.15,16.75,9,T46
+139,0,negative_random,He's the Greatest Dancer,Sister Sledge,Angel,Shaggy feat. Rayvon,midi/139_a.mid,wav/139_a.wav,midi/139_b.mid,wav/139_b.wav,66.7,86.7,19,0,20.0,157.35,177.35,80,1.4,8.0,0,N33
+140,0,negative_hard,Troika,Sergei Prokofiev,C U When U Get There,Coolio,midi/140_a.mid,wav/140_a.wav,midi/140_b.mid,wav/140_b.wav,1.5,21.5,40,8.5,13.07,149.25,169.25,84,1.75,5.75,6,N66
+141,1,positive,Misirlou,traditional / Dick Dale version,Pump It,The Black Eyed Peas,midi/141_a.mid,wav/141_a.wav,midi/141_b.mid,wav/141_b.wav,53.46,73.46,41,0,20.0,63.31,83.31,42,0,20.0,13,T06

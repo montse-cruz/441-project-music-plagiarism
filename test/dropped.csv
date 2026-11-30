@@ -1,0 +1,6 @@
+﻿old_id,reason
+T39,source MIDI of the new song is only 8.3 s long
+T41,source MIDI of the new song is only 14.5 s long
+N68,source track of the original is only 13.3 s long
+N70,source track of the new song is only 15.3 s long
+N32,fewer than 10 notes in the original clip
