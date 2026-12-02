@@ -110,6 +110,23 @@ python -c "import torch, torchaudio, transformers, librosa; print('torch', torch
 ```
 If you see `All good!`, you're set up.
 
+## 10. (Optional) Use an NVIDIA GPU
+
+`requirements.txt` installs the CPU-only PyTorch. If your computer has an NVIDIA
+GPU, the MERT feature extraction and training run much faster on it:
+
+1. Update your NVIDIA driver: https://www.nvidia.com/Download/index.aspx
+   (pick your card, install, restart).
+2. With `(.venv)` active, replace PyTorch with the CUDA build (same version, ~2.5 GB):
+   ```bash
+   pip install --force-reinstall torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+   ```
+3. Check that the GPU is found (should print `True` and your GPU name):
+   ```bash
+   python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+   ```
+The scripts use the GPU automatically when it is available.
+
 ---
 
 ## Daily workflow with Git
@@ -134,18 +151,51 @@ Tips to avoid conflicts:
 ## Project structure
 
 ```
-data/raw/          audio dataset (WAV files, versioned on GitHub)
-data/processed/    generated features/embeddings (NOT on GitHub, regenerate locally)
-src/data.py        load audio, build pairs, train/val/test split
-src/features.py    audio -> embeddings (pretrained MERT encoder)
+test/              our test set: labels, MIDI clips, scripts used to build it
+wav/               test WAVs from the release testset_wav.zip (NOT on GitHub)
+data/processed/    training data, cached features (NOT on GitHub, regenerate locally)
+src/data.py        builds the MelodySim-style training data (Slakh2100 + POP909)
+src/features.py    WAV -> cached MERT features
 src/model.py       our similarity model
-src/train.py       training loop        (run: python -m src.train)
-src/evaluate.py    metrics on test set  (run: python -m src.evaluate)
+src/train.py       training loop
+src/evaluate.py    model metrics on the test set
+src/baselines.py   training-free baselines (DTW, MERT cosine) on the test set
+src/metrics.py     metric helpers shared by the scripts
 results/           metrics and plots we want to keep
 ```
 
 Run scripts from the project root folder with `python -m src.<name>` so that
-imports between files in `src/` work.
+imports between files in `src/` work. Every script explains its options with
+`python -m src.<name> --help`.
+
+## Running the pipeline
+
+**Data you need first**
+- Test WAVs: download `testset_wav.zip` from the repo's **Releases** page and
+  put the 282 `.wav` files directly in `wav/` (e.g. `wav/001_a.wav`).
+- Training data: unzip all `melodysim5_part_*.zip` files AND `metadata.zip`
+  into `data/processed/melodysim5/`. You should then have folders `train/` and
+  `validation/` plus `triplets_train.csv` and `pairs_validation.csv` there.
+
+**Steps** (try small first: add `--pattern "00[1-6]_*.wav"` or `--songs 20`)
+```bash
+# 1. MERT features for the test set (~20 min on CPU, a few min on GPU)
+python -m src.features --wav-dir wav --out data/processed/features/test --hop 5
+
+# 2. Baselines on the test set (~30 min, CPU only, no training data needed)
+python -m src.baselines
+
+# 3. MERT features for N training songs per split (the full set is too big)
+python -m src.features --wav-dir data/processed/melodysim5 --out data/processed/features/train --songs 200
+
+# 4. Train (keeps the best checkpoint by validation AUC)
+python -m src.train --dataset data/processed/melodysim5 --features data/processed/features/train --out results/run1
+
+# 5. Evaluate the trained model on the test set
+python -m src.evaluate --checkpoint results/run1/best.pt
+```
+Results land in `results/` (`history.csv`, `test_metrics.json`,
+`baseline_metrics.csv`, ...). Checkpoints (`*.pt`) are not pushed to GitHub.
 
 ## Troubleshooting
 

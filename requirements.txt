@@ -7,6 +7,7 @@ transformers==4.46.3
 # Audio
 librosa==0.10.2.post1
 soundfile==0.12.1
+pretty_midi==0.2.11
 
 # Data / ML
 numpy==1.26.4
