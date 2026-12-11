@@ -1,6 +1,6 @@
 # POP909 20-second melody pair dataset
 
-The implementation is `training_data.py`. Korean comments mark assignment steps 1–7.
+The implementation is `training_data.py`. English comments mark assignment steps 1–7.
 The generated dataset is in `pop909_highlight20/`.
 
 ## Contents and completed checks

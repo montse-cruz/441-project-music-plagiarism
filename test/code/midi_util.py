@@ -1,4 +1,4 @@
-"""MIDI 읽기 도구: 트랙/채널별 음표, 가사 이벤트, 초 단위 시간."""
+"""MIDI reading utilities for notes by track/channel, lyric events and timing in seconds."""
 import mido, collections
 
 def load(path):
@@ -48,7 +48,7 @@ def load(path):
     return dict(parts=dict(parts), lyrics=lyrics, bpm=bpm, tempos=tempos, tpb=tpb, length=mid.length)
 
 def mono(notes):
-    """겹치는 음은 가장 높은 음만 남겨 한 줄 선율로 만든다 (skyline)."""
+    """Build a skyline melody by keeping the highest note among near-simultaneous onsets."""
     out = []
     for n in sorted(notes, key=lambda x: (round(x[0], 2), -x[2])):
         if out and abs(n[0] - out[-1][0]) < 0.03: continue

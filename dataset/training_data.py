@@ -83,7 +83,7 @@ def rng_for(song_id, method):
     return np.random.default_rng(seed)
 
 
-# [1단계] MELODY 트랙에서 동시에 울리는 음 중 최고음을 연결해 단선율을 추출합니다.
+# [Step 1] Extract a monophonic melody by selecting the highest active note in the MELODY track.
 def highest_line(instrument):
     """Skyline over all active notes, including overlapping sustained notes."""
     import heapq
@@ -109,7 +109,7 @@ def highest_line(instrument):
     return result
 
 
-# [3단계] 선택한 범위에 포함되는 음표를 자르고 시작 시간을 0초로 맞춥니다.
+# [Step 3] Clip notes to the selected window and shift the start time to zero.
 def cut(notes, start, length=SECONDS):
     result = []
     for pitch, onset, duration in notes:
@@ -119,7 +119,7 @@ def cut(notes, start, length=SECONDS):
     return result
 
 
-# [2단계] 음정 진행과 리듬을 토큰으로 바꿔 다른 위치의 반복 구간을 비교합니다.
+# [Step 2] Encode pitch intervals and rhythm as tokens to compare recurring passages at other positions.
 def tokens(notes):
     """Key-independent pitch intervals + adjacent duration ratios."""
     result = []
@@ -130,8 +130,8 @@ def tokens(notes):
     return result
 
 
-# [2단계] 마디 시작점의 20초 후보를 반복성·리듬·쉼으로 평가하고 상위 후보 중 하나를 선택합니다.
-# [3단계] 선택된 하이라이트의 20초 음표와 구간 정보를 반환합니다.
+# [Step 2] Score 20-second candidates at bar starts using recurrence, rhythm and rests, then select a top candidate.
+# [Step 3] Return the notes and timing metadata for the selected 20-second highlight.
 def select_highlight(midi, notes):
     end = max(onset + duration for _, onset, duration in notes)
     downbeats = midi.get_downbeats()
@@ -188,10 +188,10 @@ def select_highlight(midi, notes):
         automatically_selected=True, human_highlight_verified=False)
 
 
-# [4단계] 원본 하이라이트를 바탕으로 다음 다섯 가지 MIDI 음표 변형을 생성합니다.
+# [Step 4] Generate the following five MIDI note transformations from the original highlight.
 def variants(song_id, original, full_line, start):
     result = {'original': (original, {})}
-    # [4단계] 조옮김 — 음높이를 같은 반음 수만큼 이동합니다.
+    # [Step 4] Transposition: shift every pitch by the same number of semitones.
     rng = rng_for(song_id, 'transpose')
     low, high = min(n[0] for n in original), max(n[0] for n in original)
     shifts = [s for s in range(-4, 5) if s and 0 <= low+s and high+s <= 127]
@@ -199,14 +199,14 @@ def variants(song_id, original, full_line, start):
         raise ValueError('No valid nonzero transposition')
     shift = int(rng.choice(shifts))
     result['transpose'] = ([[p+shift, t, d] for p, t, d in original], {'semitones': shift})
-    # [4단계] 템포 변경 — 재생 속도를 바꾸고 주변 원본 음표를 사용해 20초 범위를 확보합니다.
+    # [Step 4] Tempo change: change playback speed and use neighboring source notes to fill a 20-second window.
     rng = rng_for(song_id, 'tempo')
     factor = float(rng.choice([-1, 1])) * float(rng.uniform(0.04, 0.10)) + 1
     # Obtain enough real neighboring material for an exactly 20 s tempo variant.
     source_window = cut(full_line, start, SECONDS * factor)
     result['tempo'] = ([[p, t/factor, d/factor] for p, t, d in source_window],
                        {'playback_rate': factor, 'source_window_seconds': SECONDS*factor})
-    # [4단계] 리듬 흔들기 — 음표 순서를 유지하며 시작·끝 시간을 연속적으로 변형합니다.
+    # [Step 4] Rhythm jitter: continuously warp note start and end times while preserving note order.
     rng = rng_for(song_id, 'rhythm_jitter')
     knots = np.linspace(0, SECONDS, 21)
     widths = rng.uniform(0.9, 1.1, 20)
@@ -217,13 +217,13 @@ def variants(song_id, original, full_line, start):
         left, right = np.interp([onset, onset+duration], knots, targets)
         warped.append([pitch, float(left), float(right-left)])
     result['rhythm_jitter'] = (warped, {'input_knots': knots.tolist(), 'output_knots': targets.tolist()})
-    # [4단계] 음 삭제 — 처음과 마지막 음을 보존하며 중간 음의 일부를 제거합니다.
+    # [Step 4] Note deletion: remove some interior notes while preserving the first and last notes.
     rng = rng_for(song_id, 'note_delete')
     eligible = np.arange(1, len(original)-1)
     number = min(len(eligible), max(1, round(len(original) * float(rng.uniform(0.05, 0.10)))))
     deleted = sorted(int(x) for x in rng.choice(eligible, number, replace=False))
     result['note_delete'] = ([n for i, n in enumerate(original) if i not in deleted], {'deleted_indices': deleted})
-    # [4단계] 구절 자르기 — 원본의 70~85% 구간을 선택하고 20초로 늘립니다.
+    # [Step 4] Phrase cropping: retain 70–85% of the highlight and expand it to 20 seconds.
     rng = rng_for(song_id, 'crop')
     length = float(rng.uniform(0.70, 0.85) * SECONDS)
     offset = float(rng.uniform(0, SECONDS-length))
@@ -235,8 +235,8 @@ def variants(song_id, original, full_line, start):
     return result
 
 
-# [6단계] FluidSynth와 FluidR3_GM으로 모든 클립을 acoustic grand piano로 합성합니다.
-# [7단계] 합성 길이를 20초(24 kHz에서 480,000 프레임)로 고정합니다.
+# [Step 6] Render every clip as acoustic grand piano using FluidSynth and FluidR3_GM.
+# [Step 7] Fix the rendered duration at 20 seconds (480,000 frames at 24 kHz).
 class PianoRenderer:
     """Dry, fixed-velocity GM acoustic grand piano through native FluidSynth."""
     def __init__(self, library, soundfont):
@@ -305,7 +305,7 @@ def initialize_worker(library, soundfont):
     _RENDERER = PianoRenderer(library, soundfont)
 
 
-# [1~6단계] 한 곡의 선율 추출 → 하이라이트 선택 → 변형 → MIDI/WAV 저장을 실행합니다.
+# [Steps 1–6] Extract the melody, select a highlight, create variants and save MIDI/WAV files for one song.
 def process_song(job):
     song_id, raw, split, output, fingerprint = job
     destination = Path(output) / 'clips' / split / song_id
@@ -320,12 +320,12 @@ def process_song(job):
             info['fingerprint'] = fingerprint
             return info
     midi = pretty_midi.PrettyMIDI(io.BytesIO(raw))
-    # [1단계] 이름이 MELODY인 비드럼 트랙을 선택합니다.
+    # [Step 1] Select the non-drum track named MELODY.
     tracks = [inst for inst in midi.instruments if inst.name.strip().upper() == 'MELODY' and not inst.is_drum]
     if len(tracks) != 1:
         raise ValueError(f'{song_id}: expected exactly one MELODY track')
     line = highest_line(tracks[0])
-    # [2·3단계] 반복성과 리듬으로 대표 구간을 선택하고 20초 음표를 추출합니다.
+    # [Steps 2–3] Select a representative passage using recurrence and rhythm, then extract 20 seconds of notes.
     original, selection = select_highlight(midi, line)
     if len(original) < 8:
         raise ValueError(f'{song_id}: selected highlight has fewer than 8 notes')
@@ -343,9 +343,9 @@ def process_song(job):
             clip_midi.instruments.append(instrument)
             clip_midi.write(str(staging / f'{name}.mid'))
             wave_path = staging / f'{name}.wav'
-            # [6단계] 원본과 다섯 변형을 동일한 피아노 음색의 WAV로 저장합니다.
+            # [Step 6] Save the original and five variants as WAV files using the same piano sound.
             sf.write(wave_path, _RENDERER.render(notes), SAMPLE_RATE, subtype='PCM_16')
-            # [7단계] 저장된 WAV가 정확히 20초·24 kHz·모노인지 확인합니다.
+            # [Step 7] Verify that each saved WAV is exactly 20 seconds, 24 kHz and mono.
             header = sf.info(wave_path)
             assert header.frames == 480000 and header.samplerate == SAMPLE_RATE and header.channels == 1
             versions[name] = dict(notes=notes, parameters=parameters)
@@ -365,7 +365,7 @@ def process_song(job):
 
 
 
-# [5·7단계] 동일 곡의 편곡본을 묶어 negative pair와 데이터 분할에서 같은 곡으로 취급합니다.
+# [Steps 5 and 7] Group arrangements of the same composition for negative pairing and dataset splitting.
 def composition_groups(archive, members):
     """Group title variants conservatively using the supplied POP909 index."""
     namespace = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
@@ -387,8 +387,8 @@ def composition_groups(archive, members):
     return groups
 
 
-# [5단계] 같은 원곡의 변형은 label 1, 다른 곡은 label 0으로 pair를 만듭니다.
-# [7단계] 각 분할에서 positive:negative = 1:1을 확인하고 pair CSV를 저장합니다.
+# [Step 5] Label original/own-variant pairs as 1 and different-composition pairs as 0.
+# [Step 7] Verify a 1:1 positive-to-negative ratio in each split and save the pair CSV files.
 def build_pairs(records, output):
     pairs, manifest = [], []
     for split in ('train', 'val'):
@@ -402,13 +402,13 @@ def build_pairs(records, output):
         for record in songs:
             song_id = record['song_id']
             original = f'clips/{split}/{song_id}/original.wav'
-            # [5단계] 원곡과 해당 곡에서 만든 다섯 변형을 positive(label 1)로 연결합니다.
+            # [Step 5] Pair each original with its five variants as positive examples (label 1).
             for method in METHODS:
                 pairs.append(dict(clip_a=original, clip_b=f'clips/{split}/{song_id}/{method}.wav', label=1,
                                   split=split, song_a=song_id, song_b=song_id, method=method))
             # Forward half-ring offsets cannot create reversed duplicate pairs.
             # Skip alternate arrangements of the same composition.
-            # [5단계] 같은 곡의 편곡본을 제외한 다른 곡 다섯 개를 negative(label 0)로 연결합니다.
+            # [Step 5] Pair each original with five other compositions as negatives (label 0), excluding its arrangements.
             chosen = 0
             for offset in range(1, (len(ring)-1)//2 + 1):
                 other = str(ring[(positions[song_id] + offset) % len(ring)])
@@ -430,7 +430,7 @@ def build_pairs(records, output):
     fields = ['clip_a', 'clip_b', 'label', 'split', 'song_a', 'song_b', 'method']
     for split in ('train', 'val'):
         rows = [p for p in pairs if p['split'] == split]
-        # [7단계] train/val 각각 positive와 negative의 개수가 같은지 확인합니다.
+        # [Step 7] Verify equal numbers of positive and negative examples in both train and validation splits.
         assert Counter(p['label'] for p in rows)[0] == Counter(p['label'] for p in rows)[1]
         for p in rows:
             assert (p['song_a'] == p['song_b']) == bool(p['label'])
@@ -462,7 +462,7 @@ def audio_fingerprint(soundfont):
     return hashlib.sha256(json.dumps(configuration, sort_keys=True).encode()).hexdigest()
 
 
-# [7단계] WAV 길이·형식, 파일 무결성, pair 라벨·균형 및 곡 단위 분할을 검증합니다.
+# [Step 7] Validate WAV duration/format, file integrity, pair labels/balance and composition-level splitting.
 def validate_dataset(output):
     """Independently verify all audio, labels, splits, indexes and file checksums.
 
