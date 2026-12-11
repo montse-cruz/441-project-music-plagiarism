@@ -1,4 +1,4 @@
-dataset/original_data_pop909/assets/*.sf2 filter=lfs diff=lfs merge=lfs -text
-dataset/original_data_pop909/assets/*.zip filter=lfs diff=lfs merge=lfs -text
-dataset/original_data_pop909/**/*.wav filter=lfs diff=lfs merge=lfs -text
-dataset/original_data_pop909/**/*.mid filter=lfs diff=lfs merge=lfs -text
+dataset/train_val/assets/*.sf2 filter=lfs diff=lfs merge=lfs -text
+dataset/train_val/assets/*.zip filter=lfs diff=lfs merge=lfs -text
+dataset/train_val/**/*.wav filter=lfs diff=lfs merge=lfs -text
+dataset/train_val/**/*.mid filter=lfs diff=lfs merge=lfs -text
