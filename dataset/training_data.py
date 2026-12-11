@@ -11,7 +11,7 @@ Run:
 Validate existing data without synthesis:
     python dataset/training_data.py --validate-only
 
-The default output is dataset/pop909_highlight20. All output paths in CSV are
+The default output is dataset/original_data_pop909. All output paths in CSV are
 relative to that folder. A pair row contains clip_a, clip_b, label and split.
 Label 1 means same-source synthetic variation, 0 means different source songs.
 These labels do not establish legal infringement. No pair-dependent alignment
@@ -543,7 +543,7 @@ def validate_dataset(output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=Path(__file__).parent/'pop909_highlight20')
+    parser.add_argument('--output', type=Path, default=Path(__file__).parent/'original_data_pop909')
     parser.add_argument('--pop-zip', type=Path)
     parser.add_argument('--soundfont', type=Path, help='Defaults to OUTPUT/assets/FluidR3_GM.sf2')
     parser.add_argument('--validate-only', action='store_true', help='Verify existing files without generating audio')

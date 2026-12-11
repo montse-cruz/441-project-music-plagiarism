@@ -1,7 +1,7 @@
 # POP909 20-second melody pair dataset
 
 The implementation is `training_data.py`. English comments mark assignment steps 1–7.
-The generated dataset is in `pop909_highlight20/`.
+The generated dataset is in `original_data_pop909/`.
 
 ## Contents and completed checks
 
@@ -15,7 +15,7 @@ The generated dataset is in `pop909_highlight20/`.
 - No duplicate unordered pairs, no same-composition negatives, no compositions shared between train and validation.
 - Automatic validation passed, including SHA-256 checks for all 10,908 MIDI/WAV files. Human listening audit of every highlight has not been performed.
 
-`pairs_train.csv` and `pairs_val.csv` contain `clip_a`, `clip_b`, `label`, `split`, `song_a`, `song_b`, `method`. Clip paths are relative to `pop909_highlight20/`.
+`pairs_train.csv` and `pairs_val.csv` contain `clip_a`, `clip_b`, `label`, `split`, `song_a`, `song_b`, `method`. Clip paths are relative to `original_data_pop909/`.
 `clips.csv`, `highlights.csv`, per-song `metadata.json`, `dataset_summary.json`, `run_manifest.json` and `validation_report.json` retain selection scores, transformation parameters, provenance and checksums.
 
 ## Downloading the data
@@ -35,11 +35,11 @@ Use Python 3.12 and install `dataset/requirements.txt`. Install the FluidSynth s
 
 ```sh
 python -m pip install -r dataset/requirements.txt
-python dataset/training_data.py --soundfont dataset/pop909_highlight20/assets/FluidR3_GM.sf2 --fluidsynth-library /path/to/libfluidsynth --workers 4
+python dataset/training_data.py --soundfont dataset/original_data_pop909/assets/FluidR3_GM.sf2 --fluidsynth-library /path/to/libfluidsynth --workers 4
 python dataset/training_data.py --validate-only
 ```
 
-The default output directory is `dataset/pop909_highlight20`. The builder verifies the source archive and SoundFont and resumes completed, checksum-verified song outputs.
+The default output directory is `dataset/original_data_pop909`. The builder verifies the source archive and SoundFont and resumes completed, checksum-verified song outputs.
 
 ## Method and provenance
 

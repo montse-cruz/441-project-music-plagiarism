@@ -35,4 +35,4 @@ test/wav/
 data/build/
 
 # Transient dataset generation lock
-dataset/pop909_highlight20/.build.lock
+dataset/original_data_pop909/.build.lock
