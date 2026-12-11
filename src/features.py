@@ -8,12 +8,13 @@ frames per second to keep the cache small.
 One WAV  ->  one .pt file holding a float16 tensor of shape
     (num_windows, num_layers=13, frames, 768)
 
-Training clips from src/data.py are exactly 10 s, so they give 1 window.
-Test clips are 20 s; with --hop 5 they give 3 overlapping windows.
+Dataset clips (dataset/train_val/clips) and test clips are both 20 s; with --hop 5
+they give 3 overlapping windows each (with the default hop of 10: 2 windows).
 
 Usage (from the repo root; test WAVs unzipped from the release into wav/):
     python -m src.features --wav-dir wav --out data/processed/features/test --hop 5
-    python -m src.features --wav-dir data/processed/melodysim5 --out data/processed/features/train
+    python -m src.features --wav-dir dataset/train_val/clips --out /mnt/data/features --hop 5
+    (add --songs 100 to try a random subset: 100 songs per split, all their clips)
 """
 
 import argparse

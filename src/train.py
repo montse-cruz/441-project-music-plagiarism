@@ -1,18 +1,25 @@
 """Train the melody similarity model on cached MERT features.
 
-Expects the dataset built by src/data.py (folder with triplets_train.csv and
-pairs_validation.csv whose paths look like train/<song>/<version>/<n>.wav) and
-the matching features from src/features.py (same paths, .pt instead of .wav).
-Rows whose features are missing are skipped, so you can train on a subset.
+Expects the POP909 pair dataset (dataset/train_val: pairs_train.csv and
+pairs_val.csv with columns clip_a, clip_b, label, song_a, song_b, ...; paths look
+like clips/train/pop_412/original.wav) and the matching features from
+src/features.py (<features>/train/pop_412/original.pt: the leading "clips/" is
+dropped). Rows whose features are missing are skipped, so you can train on a subset.
+
+Clips are 20 s, i.e. several 10 s MERT windows each.
+  Training:   triplets are built from the label-1 pairs (anchor = clip_a, positive =
+              clip_b, same window index in both); the negative is a random window of
+              a clip from a different song, re-drawn every time.
+  Validation: like the test set, a clip pair is scored as the best-matching pair of
+              windows (max over all window pairs).
 
 Loss = BCE(pair head) + triplet_weight * triplet loss on the embeddings.
-Each epoch, the negative of every triplet is re-drawn from a different song.
 The checkpoint with the best validation ROC-AUC is kept, together with the
 F1-optimal threshold chosen on validation (evaluate.py reuses it on test).
 
 Run (from the repo root):
-    python -m src.train --dataset data/processed/melodysim5 \\
-        --features data/processed/features/train --epochs 30
+    python -m src.train --dataset dataset/train_val \\
+        --features /mnt/data/features --epochs 30
 """
 
 import argparse
@@ -32,44 +39,62 @@ from src.metrics import best_f1_threshold, binary_metrics
 from src.model import MelodySimilarityModel
 
 
-def song_of(path):
-    """train/slakh_Track00001/version_0/0.wav -> slakh_Track00001"""
-    return Path(path).parts[1]
+def song_groups(dataset):
+    """song id -> group id. Different arrangements of the same composition share a group
+    (listed in dataset_summary.json) so they are never used as each other's negatives."""
+    groups = {}
+    summary = Path(dataset) / 'dataset_summary.json'
+    if summary.exists():
+        for i, members in enumerate(json.loads(summary.read_text()).get('duplicate_arrangements_grouped', [])):
+            groups.update({m: f'group{i}' for m in members})
+    return groups
 
 
 class FeatureStore:
-    """Maps a dataset WAV path to its cached feature window."""
+    """Maps a dataset WAV path to its cached features and keeps loaded clips in RAM."""
 
     def __init__(self, root):
         self.root = Path(root)
+        self.cache = {}
 
     def path(self, wav):
-        return self.root / Path(wav).with_suffix('.pt')
+        parts = Path(wav).parts
+        if parts[0] == 'clips':                              # 'clips/train/pop_1/x.wav' -> 'train/pop_1/x'
+            parts = parts[1:]
+        return self.root.joinpath(*parts).with_suffix('.pt')
 
     def has(self, wav):
-        return self.path(wav).exists()
+        return wav in self.cache or self.path(wav).exists()
 
     def __call__(self, wav):
-        return load_features(self.path(wav))[0]          # training clips are 1 window
+        """All windows of the clip: (num_windows, layers, frames, 768), float16."""
+        if wav not in self.cache:
+            self.cache[wav] = load_features(self.path(wav))
+        return self.cache[wav]
 
 
 class TripletData(Dataset):
-    def __init__(self, triplets, store, max_songs=None, seed=0):
-        rows = triplets[[store.has(a) and store.has(p)
-                         for a, p in zip(triplets.anchor, triplets.positive)]]
-        songs = sorted(rows.song_id.unique())
+    """(anchor, positive, negative) windows built from the label-1 pairs."""
+
+    def __init__(self, pairs, store, groups=None, max_songs=None, seed=0):
+        groups = groups or {}
+        have = pairs.apply(lambda r: store.has(r.clip_a) and store.has(r.clip_b), axis=1)
+        pairs = pairs[have]
+        songs = sorted(set(pairs.song_a) | set(pairs.song_b))
         if max_songs:
-            songs = random.Random(seed).sample(songs, min(max_songs, len(songs)))
-            rows = rows[rows.song_id.isin(songs)]
-        self.rows = rows.reset_index(drop=True)
+            keep = set(random.Random(seed).sample(songs, min(max_songs, len(songs))))
+            pairs = pairs[pairs.song_a.isin(keep) & pairs.song_b.isin(keep)]
+        self.rows = pairs[pairs.label == 1].reset_index(drop=True)
         self.store = store
-        # Pool of clips per song, used to draw fresh negatives every epoch.
+        # Pool of clips per song, used to draw fresh negatives.
         self.clips = {}
-        for a, p, s in zip(self.rows.anchor, self.rows.positive, self.rows.song_id):
-            self.clips.setdefault(s, set()).update([a, p])
+        for a, b, sa, sb in zip(pairs.clip_a, pairs.clip_b, pairs.song_a, pairs.song_b):
+            self.clips.setdefault(sa, set()).add(a)
+            self.clips.setdefault(sb, set()).add(b)
         self.clips = {s: sorted(c) for s, c in self.clips.items()}
         self.songs = sorted(self.clips)
-        if len(self.songs) < 2:
+        self.group = {s: groups.get(s, s) for s in self.songs}
+        if len({self.group[s] for s in self.songs}) < 2:
             raise ValueError('Need features for at least two different songs to train.')
 
     def __len__(self):
@@ -77,16 +102,20 @@ class TripletData(Dataset):
 
     def __getitem__(self, i):
         row = self.rows.iloc[i]
+        a, p = self.store(row.clip_a), self.store(row.clip_b)
+        w = random.randrange(min(len(a), len(p)))            # same window position in both
         other = random.choice(self.songs)
-        while other == row.song_id:
+        while self.group[other] == self.group[row.song_a]:
             other = random.choice(self.songs)
-        negative = random.choice(self.clips[other])
-        return self.store(row.anchor), self.store(row.positive), self.store(negative)
+        n = self.store(random.choice(self.clips[other]))
+        return a[w], p[w], n[random.randrange(len(n))]
 
 
 class PairData(Dataset):
+    """Labelled clip pairs; each item holds ALL windows of both clips."""
+
     def __init__(self, pairs, store):
-        keep = [store.has(a) and store.has(b) for a, b in zip(pairs.id_a, pairs.id_b)]
+        keep = [store.has(a) and store.has(b) for a, b in zip(pairs.clip_a, pairs.clip_b)]
         self.rows = pairs[keep].reset_index(drop=True)
         self.store = store
 
@@ -95,7 +124,18 @@ class PairData(Dataset):
 
     def __getitem__(self, i):
         row = self.rows.iloc[i]
-        return self.store(row.id_a), self.store(row.id_b), torch.tensor(float(row.label))
+        return self.store(row.clip_a), self.store(row.clip_b), torch.tensor(float(row.label))
+
+
+def clip_logits(model, xa, xb):
+    """Clip-level logit = best window pair. xa, xb: (B, W, L, T, D) -> (B,)."""
+    B, W = xa.shape[:2]
+    ea = model.encoder(xa.flatten(0, 1)).view(B, W, -1)
+    eb = model.encoder(xb.flatten(0, 1)).view(B, xb.shape[1], -1)
+    n, m = ea.shape[1], eb.shape[1]
+    logits = model.head(ea.unsqueeze(2).expand(B, n, m, -1).reshape(B * n * m, -1),
+                        eb.unsqueeze(1).expand(B, n, m, -1).reshape(B * n * m, -1))
+    return logits.view(B, n * m).max(dim=1).values
 
 
 def run_validation(model, loader, device):
@@ -103,7 +143,7 @@ def run_validation(model, loader, device):
     labels, scores = [], []
     with torch.no_grad():
         for xa, xb, y in loader:
-            scores.append(torch.sigmoid(model(xa.to(device), xb.to(device))).cpu())
+            scores.append(torch.sigmoid(clip_logits(model, xa.to(device), xb.to(device))).cpu())
             labels.append(y)
     labels, scores = torch.cat(labels).numpy(), torch.cat(scores).numpy()
     return binary_metrics(labels, scores, best_f1_threshold(labels, scores))
@@ -128,15 +168,15 @@ def main(argv=None):
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     store = FeatureStore(args.features)
-    train = TripletData(pd.read_csv(args.dataset / 'triplets_train.csv'), store,
-                        args.max_songs, args.seed)
-    val = PairData(pd.read_csv(args.dataset / 'pairs_validation.csv'), store)
+    train = TripletData(pd.read_csv(args.dataset / 'pairs_train.csv'), store,
+                        song_groups(args.dataset), args.max_songs, args.seed)
+    val = PairData(pd.read_csv(args.dataset / 'pairs_val.csv'), store)
     print(f'train: {len(train)} triplets from {len(train.songs)} songs | '
           f'validation: {len(val)} pairs | device: {device}')
     if len(val) == 0:
         raise ValueError('No validation pairs have features. Extract features for validation too.')
     train_loader = DataLoader(train, args.batch_size, shuffle=True, drop_last=len(train) > args.batch_size)
-    val_loader = DataLoader(val, 256)
+    val_loader = DataLoader(val, 32)
 
     model = MelodySimilarityModel().to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
