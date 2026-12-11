@@ -33,3 +33,6 @@ test/wav/
 
 # Training-data build workspace (src/data.py)
 data/build/
+
+# Transient dataset generation lock
+dataset/pop909_highlight20/.build.lock
