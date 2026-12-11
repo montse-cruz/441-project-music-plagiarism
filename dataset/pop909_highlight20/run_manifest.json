@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-12-11T08:22:31.883453+00:00",
+  "command": [
+    "/Users/seungeunhong/UIUC 2026 Fall/CS441 AML/Final project/441-project-music-plagiarism/dataset/training_data.py",
+    "--fluidsynth-library",
+    "/Users/seungeunhong/Documents/Codex/2026-11-18/https-app-notion-com-p-cs441/work/native/lib/libfluidsynth.dylib",
+    "--workers",
+    "4"
+  ],
+  "python_executable": "/Users/seungeunhong/Documents/Codex/2026-11-18/https-app-notion-com-p-cs441/work/augmentation-env/bin/python",
+  "script_sha256": "9861ff216c3ed6207d406de83740e3d06215228eab8ef17505bbfad1b7604ee6",
+  "audio_fingerprint": "9a4ece458c858d6e753d7f16e14c45c1f49accb316aebfd6c3706821b97b627d",
+  "soundfont_path": "/Users/seungeunhong/UIUC 2026 Fall/CS441 AML/Final project/441-project-music-plagiarism/dataset/pop909_highlight20/assets/FluidR3_GM.sf2",
+  "fluidsynth_library": "/Users/seungeunhong/Documents/Codex/2026-11-18/https-app-notion-com-p-cs441/work/native/lib/libfluidsynth.dylib",
+  "workers": 4,
+  "seed": 441,
+  "package_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pretty_midi": "0.2.10",
+    "soundfile": "0.14.0"
+  },
+  "library_search_path": "/Users/seungeunhong/Documents/Codex/2026-11-18/https-app-notion-com-p-cs441/work/native/lib"
+}

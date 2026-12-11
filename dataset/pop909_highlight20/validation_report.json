@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "source_midi_entries": 909,
+  "composition_groups": 908,
+  "wav_files": 5454,
+  "midi_files": 5454,
+  "pairs": 9090,
+  "label_counts": {
+    "train_label1": 3635,
+    "train_label0": 3635,
+    "val_label1": 910,
+    "val_label0": 910
+  },
+  "split_songs": {
+    "train": 727,
+    "val": 182
+  },
+  "audio_frames": 480000,
+  "sample_rate": 24000,
+  "duration_seconds": 20.0,
+  "verified_sha256_files": 10908,
+  "pair_duplicates": 0,
+  "known_identical_highlights_grouped": [
+    [
+      [
+        "pop_017",
+        "\u4e00\u526a\u6885",
+        "train"
+      ],
+      [
+        "pop_018",
+        "\u4e00\u526a\u6885",
+        "train"
+      ]
+    ]
+  ],
+  "cross_split_composition_overlap": 0,
+  "negative_same_composition_pairs": 0,
+  "human_highlight_audit": false,
+  "highlight_coverage_quantiles": [
+    0.36891502062500015,
+    0.6831662760416659,
+    0.7656252343750026,
+    0.8879307579166678,
+    1.0
+  ]
+}
