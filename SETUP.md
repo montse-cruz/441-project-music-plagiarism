@@ -23,18 +23,25 @@ python --version      # Windows   -> Python 3.12.x
 python3 --version     # macOS     -> Python 3.12.x
 ```
 
-## 2. Install Git
+## 2. Install Git and Git LFS
 
 **Windows:** download from https://git-scm.com/download/win and install with the
-default options.
+default options (Git LFS is included in this installer).
 **macOS:** run `git --version` in Terminal; if it isn't installed, macOS will
-offer to install it.
+offer to install it. Then install Git LFS: `brew install git-lfs`
+(or download it from https://git-lfs.com).
 
-Then tell Git who you are (use the email of your GitHub account):
+Then tell Git who you are (use the email of your GitHub account) and switch Git LFS on:
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
+git lfs install
 ```
+
+**Why Git LFS?** The dataset in `dataset/train_val/` is about 5.4 GB of audio. GitHub does not
+accept such big files in a normal repository, so `.wav`, `.mid` and `.sf2` files are stored with
+Git LFS. In the repo they are only small text "pointers"; `git lfs pull` (step 5) downloads the
+real files. Without it the audio files contain text like `version https://git-lfs.github.com/spec/v1`.
 
 ## 3. Get access to the repository
 
@@ -58,6 +65,10 @@ git config --global user.email "you@example.com"
    ```
 3. Pick a folder to save it in, then click **Open** when VS Code asks.
 4. If a browser window opens asking you to sign in to GitHub, allow it.
+5. Download the real dataset files (about 5.4 GB, one time; needs Git LFS from step 2):
+   ```bash
+   git lfs pull
+   ```
 
 From now on, open the integrated terminal with **Terminal → New Terminal**
 (`` Ctrl+` ``). It opens directly in the project folder.
@@ -110,10 +121,13 @@ python -c "import torch, torchaudio, transformers, librosa; print('torch', torch
 ```
 If you see `All good!`, you're set up.
 
-## 10. (Optional) Use an NVIDIA GPU
+## 10. (Strongly recommended) Use an NVIDIA GPU
 
 `requirements.txt` installs the CPU-only PyTorch. If your computer has an NVIDIA
-GPU, the MERT feature extraction and training run much faster on it:
+GPU, training runs much faster on it. The alignment model (our final approach, see
+"Running the pipeline") builds many 200 x 200 similarity images per training step and is
+only practical on a GPU (about 30 s per epoch on an RTX 4060 Ti; the MERT feature
+extraction also needs one to be fast):
 
 1. Update your NVIDIA driver: https://www.nvidia.com/Download/index.aspx
    (pick your card, install, restart).
@@ -126,6 +140,15 @@ GPU, the MERT feature extraction and training run much faster on it:
    python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
    ```
 The scripts use the GPU automatically when it is available.
+
+## 11. (Only to regenerate training pairs) Install FluidSynth
+
+Training pairs are rendered to audio with FluidSynth. You only need it to run
+`dataset/generate_*.py`; you do not need it to train or evaluate if you already have the pairs.
+- **Linux:** `sudo apt install libfluidsynth3`
+- **macOS:** `brew install fluid-synth`
+- **Windows:** hard to set up; generate the pairs on a Linux machine, or ask the repo owner for the
+  generated folder.
 
 ---
 
@@ -147,55 +170,106 @@ Tips to avoid conflicts:
 - Avoid two people editing the same file at the same time; coordinate in the
   group chat.
 - If `requirements.txt` changes after a pull, run `pip install -r requirements.txt` again.
+- After a pull that adds dataset files, run `git lfs pull` to download them.
 
 ## Project structure
 
 ```
-test/              our test set: labels, MIDI clips, scripts used to build it
-wav/               test WAVs from the release testset_wav.zip (NOT on GitHub)
-data/processed/    training data, cached features (NOT on GitHub, regenerate locally)
-src/data.py        builds the MelodySim-style training data (Slakh2100 + POP909)
-src/features.py    WAV -> cached MERT features
-src/model.py       our similarity model
-src/train.py       training loop
-src/evaluate.py    model metrics on the test set
-src/baselines.py   training-free baselines (DTW, MERT cosine) on the test set
-src/metrics.py     metric helpers shared by the scripts
-results/           metrics and plots we want to keep
+test/                   our test set: labels, MIDI clips, scripts used to build it
+wav/                    test WAVs from the release testset_wav.zip (NOT on GitHub)
+dataset/                POP909 training pairs and the scripts that generate them
+  train_val/            the first dataset (audio in Git LFS), see dataset/README.md
+  generate_train_val_dataset.py   builds dataset/train_val
+  generate_hard_pairs.py          harder pairs: partial overlap, any key, hard negatives
+  generate_balanced_pairs.py      pairs WITHOUT the register / note-count shortcuts (use this one)
+data/processed/         generated pairs, features, chroma (NOT on GitHub, regenerate locally)
+
+src/chroma.py           WAV -> GPU chroma features (200 frames x 12 pitch classes per 20 s clip)
+src/align_model.py      alignment model: 12-key similarity images + a small CNN   [final approach]
+src/train_align.py      trains the alignment model and evaluates it on the test set
+src/baselines.py        training-free baselines (DTW, MERT cosine) on the test set
+src/metrics.py          metric helpers shared by the scripts
+src/report.py           train / validation / test error of a checkpoint, side by side
+
+src/features.py         WAV -> cached MERT features                                [earlier approach]
+src/pack_features.py    packs MERT feature files into one fast memory-mapped file
+src/model.py            pooled-vector similarity model on MERT features
+src/train.py            training loop for that model
+src/evaluate.py         evaluates that model on the test set
+src/data.py             old MelodySim-style generator (Slakh + POP909); no longer used
+results/                metrics and plots we want to keep
 ```
 
-Run scripts from the project root folder with `python -m src.<name>` so that
-imports between files in `src/` work. Every script explains its options with
-`python -m src.<name> --help`.
+Run scripts from the project root folder with `python -m src.<name>` (or
+`python -m dataset.<name>`) so that imports between files work. Every script explains its
+options with `--help`.
+
+## What we found, in one paragraph
+
+The first training pairs (`dataset/train_val`) contain shortcuts: no positive pair differs by 5 or
+more semitones in average pitch while 53 % of the negatives do, and positives have almost the same
+note count as their partner while negatives do not. A model can reach AUC about 0.9 from register
+or density alone, which is useless on real borrowing (59 % of test positives differ by 3 or more
+semitones in average pitch, i.e. they are in another key or register).
+Pooled-vector models on MERT features trained on it scored test AUC 0.71, and 0.76 on the
+shortcut-free pairs. The alignment model (similarity images for all 12 transpositions + a small
+CNN) trained on the shortcut-free pairs scores **test AUC 0.982, F1 0.94, error 3.5 %**
+(best training-free baseline: `chroma_keyinv`, AUC 0.878).
 
 ## Running the pipeline
 
 **Data you need first**
 - Test WAVs: download `testset_wav.zip` from the repo's **Releases** page and
   put the 282 `.wav` files directly in `wav/` (e.g. `wav/001_a.wav`).
-- Training data: unzip all `melodysim5_part_*.zip` files AND `metadata.zip`
-  into `data/processed/melodysim5/`. You should then have folders `train/` and
-  `validation/` plus `triplets_train.csv` and `pairs_validation.csv` there.
+- `dataset/train_val`: run `git lfs pull` once (step 5).
 
-**Steps** (try small first: add `--pattern "00[1-6]_*.wav"` or `--songs 20`)
+### A. Alignment model (final approach, GPU)
+
 ```bash
-# 1. MERT features for the test set (~20 min on CPU, a few min on GPU)
+# 1. Training pairs without shortcuts (needs FluidSynth, step 11; ~15 min; ~16 000 clips).
+#    Skip this if you were given the generated folder.
+python -m dataset.generate_balanced_pairs --output data/processed/balanced
+
+# 2. Chroma features: the test set and the training clips (GPU, a few minutes in total)
+python -m src.chroma --wav-dir wav --out data/processed/chroma/test.pt
+python -m src.chroma --wav-dir data/processed/balanced/clips --out data/processed/chroma/balanced.pt
+
+# 3. Train (about 30 s per epoch on a mid-range GPU), keep the best epoch by validation AUC,
+#    then score the test set at the validation threshold and at 0.5
+python -m src.train_align --dataset data/processed/balanced --chroma data/processed/chroma/balanced.pt \
+    --test-chroma data/processed/chroma/test.pt --out results/align
+```
+Results land in `results/align/` (`history.csv`, `test_metrics.json`, `test_scores.csv`). The
+checkpoint `best.pt` is not pushed to GitHub. The trained model needs no MERT features.
+
+### B. Baselines (training-free, CPU, ~30 min)
+
+```bash
+# MERT features of the test set are needed for the MERT-cosine baseline
 python -m src.features --wav-dir wav --out data/processed/features/test --hop 5
-
-# 2. Baselines on the test set (~30 min, CPU only, no training data needed)
 python -m src.baselines
+```
 
-# 3. MERT features for N training songs per split (the full set is too big)
-python -m src.features --wav-dir data/processed/melodysim5 --out data/processed/features/train --songs 200
+### C. Earlier approach: pooled MERT features (kept for comparison)
 
-# 4. Train (keeps the best checkpoint by validation AUC)
-python -m src.train --dataset data/processed/melodysim5 --features data/processed/features/train --out results/run1
-
-# 5. Evaluate the trained model on the test set
+```bash
+# MERT features of the training clips (try --songs 100 first; the full set is ~8 GB)
+python -m src.features --wav-dir dataset/train_val/clips --out data/processed/features/train --hop 5
+python -m src.train --dataset dataset/train_val --features data/processed/features/train --out results/run1
 python -m src.evaluate --checkpoint results/run1/best.pt
 ```
-Results land in `results/` (`history.csv`, `test_metrics.json`,
-`baseline_metrics.csv`, ...). Checkpoints (`*.pt`) are not pushed to GitHub.
+Optional, for the shortcut-free pairs: extract their features into the same folder
+(`--wav-dir data/processed/balanced/clips`), then pack them for fast loading and train with
+`--pair-only`:
+```bash
+python -m src.pack_features --features data/processed/features/train --pattern "bal_*.pt" --out data/processed/packed_balanced
+python -m src.train --dataset data/processed/balanced --features data/processed/packed_balanced \
+    --pair-only --workers 4 --out results/run2
+```
+`python -m src.report --checkpoint results/run1/best.pt --features data/processed/features/train --test-features data/processed/features/test`
+prints train / validation / test error rates side by side.
+
+Try small first: add `--limit 12` to the generators, `--songs 20` to `src.features`.
 
 ## Troubleshooting
 
@@ -204,3 +278,8 @@ Results land in `results/` (`history.csv`, `test_metrics.json`,
 | `python` is not recognized (Windows) | Reinstall Python and check **"Add python.exe to PATH"**, then restart VS Code. |
 | `ModuleNotFoundError` | Your `.venv` isn't active, or VS Code is using another interpreter. Redo steps 6 and 8. |
 | `git push` rejected | Someone pushed before you. Run `git pull`, fix any conflicts, then push again. |
+| `.wav` / `.mid` files are tiny text files starting with `version https://git-lfs` | Git LFS did not download them. Run `git lfs install` then `git lfs pull`. |
+| `This repository is over its data quota` during `git lfs pull` | GitHub's free Git LFS bandwidth is used up; ask the repo owner. |
+| `CUDA out of memory` | Lower `--batch-size` (alignment model default 48), close other GPU programs. |
+| FluidSynth library not found when generating pairs | Install it (step 11); on Linux check `python -c "import ctypes.util; print(ctypes.util.find_library('fluidsynth'))"`. |
+| Everything is very slow | Check `python -c "import torch; print(torch.cuda.is_available())"`; if `False`, redo step 10. |
