@@ -51,24 +51,42 @@ def song_groups(dataset):
 
 
 class FeatureStore:
-    """Maps a dataset WAV path to its cached features and keeps loaded clips in RAM."""
+    """Maps a dataset WAV path to its cached features.
 
-    def __init__(self, root):
+    `root` is either the folder written by src.features (one .pt per clip, kept in a bounded
+    RAM cache) or a folder written by src.pack_features (one memory-mapped array, which the
+    operating system caches and several DataLoader workers can share)."""
+
+    def __init__(self, root, max_clips=6000):
         self.root = Path(root)
         self.cache = {}
+        self.max_clips = max_clips          # features of ~6000 clips take ~9 GB of RAM
+        self.packed = None
+        if (self.root / 'packed.npy').exists():
+            self.packed = np.load(self.root / 'packed.npy', mmap_mode='r')
+            self.index = json.loads((self.root / 'index.json').read_text())
 
-    def path(self, wav):
+    def key(self, wav):
         parts = Path(wav).parts
         if parts[0] == 'clips':                              # 'clips/train/pop_1/x.wav' -> 'train/pop_1/x'
             parts = parts[1:]
-        return self.root.joinpath(*parts).with_suffix('.pt')
+        return Path(*parts).with_suffix('').as_posix()
+
+    def path(self, wav):
+        return self.root / (self.key(wav) + '.pt')
 
     def has(self, wav):
+        if self.packed is not None:
+            return self.key(wav) in self.index
         return wav in self.cache or self.path(wav).exists()
 
     def __call__(self, wav):
         """All windows of the clip: (num_windows, layers, frames, 768), float16."""
+        if self.packed is not None:
+            return torch.from_numpy(np.array(self.packed[self.index[self.key(wav)]]))
         if wav not in self.cache:
+            if len(self.cache) >= self.max_clips:
+                self.cache.pop(next(iter(self.cache)))       # drop the oldest entry
             self.cache[wav] = load_features(self.path(wav))
         return self.cache[wav]
 
@@ -162,21 +180,48 @@ def main(argv=None):
     parser.add_argument('--margin', type=float, default=0.5)
     parser.add_argument('--triplet-weight', type=float, default=1.0)
     parser.add_argument('--max-songs', type=int, help='train on a random subset of songs')
+    parser.add_argument('--extra-dataset', type=Path,
+                        help='folder with more pairs_train.csv / pairs_val.csv (e.g. from '
+                             'dataset/generate_hard_pairs.py). Its train pairs add a BCE loss on '
+                             'clip-level scores; the best epoch is chosen on ITS validation pairs.')
+    parser.add_argument('--extra-weight', type=float, default=1.0)
+    parser.add_argument('--pair-only', action='store_true',
+                        help='train only with BCE on the labelled pairs of --dataset (clip-level, best window '
+                             'pair) instead of triplets with random negatives. Use it for datasets whose '
+                             'negatives are already chosen carefully (generate_balanced_pairs.py).')
+    parser.add_argument('--cache-clips', type=int, default=6000, help='max clips of features kept in RAM')
+    parser.add_argument('--workers', type=int, default=0,
+                        help='DataLoader worker processes (use with packed features; 0 = load in the main process)')
     parser.add_argument('--seed', type=int, default=441)
     args = parser.parse_args(argv)
 
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
-    store = FeatureStore(args.features)
-    train = TripletData(pd.read_csv(args.dataset / 'pairs_train.csv'), store,
-                        song_groups(args.dataset), args.max_songs, args.seed)
+    store = FeatureStore(args.features, args.cache_clips)
+    if args.pair_only:
+        train = PairData(pd.read_csv(args.dataset / 'pairs_train.csv'), store)
+        train.songs = sorted(set(train.rows.song_a))
+    else:
+        train = TripletData(pd.read_csv(args.dataset / 'pairs_train.csv'), store,
+                            song_groups(args.dataset), args.max_songs, args.seed)
     val = PairData(pd.read_csv(args.dataset / 'pairs_val.csv'), store)
-    print(f'train: {len(train)} triplets from {len(train.songs)} songs | '
+    print(f'train: {len(train)} {"pairs" if args.pair_only else "triplets"} from {len(train.songs)} songs | '
           f'validation: {len(val)} pairs | device: {device}')
     if len(val) == 0:
         raise ValueError('No validation pairs have features. Extract features for validation too.')
-    train_loader = DataLoader(train, args.batch_size, shuffle=True, drop_last=len(train) > args.batch_size)
-    val_loader = DataLoader(val, 32)
+    train_loader = DataLoader(train, 32 if args.pair_only else args.batch_size, shuffle=True,
+                              drop_last=len(train) > args.batch_size, num_workers=args.workers,
+                              pin_memory=True, persistent_workers=args.workers > 0)
+    val_loader = DataLoader(val, 32, num_workers=args.workers, pin_memory=True, persistent_workers=args.workers > 0)
+    extra_train = extra_val_loader = None
+    if args.extra_dataset:
+        extra_train_set = PairData(pd.read_csv(args.extra_dataset / 'pairs_train.csv'), store)
+        extra_val = PairData(pd.read_csv(args.extra_dataset / 'pairs_val.csv'), store)
+        print(f'extra: {len(extra_train_set)} train pairs, {len(extra_val)} validation pairs')
+        if len(extra_train_set) == 0 or len(extra_val) == 0:
+            raise ValueError('No extra pairs have features. Run src.features on the extra clips first.')
+        extra_train = DataLoader(extra_train_set, 32, shuffle=True, drop_last=True)
+        extra_val_loader = DataLoader(extra_val, 32)
 
     model = MelodySimilarityModel().to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
@@ -188,22 +233,48 @@ def main(argv=None):
     for epoch in range(1, args.epochs + 1):
         model.train()
         total = 0.0
-        for xa, xp, xn in tqdm(train_loader, desc=f'epoch {epoch}', leave=False):
-            ea, ep, en = (model.encoder(x.to(device)) for x in (xa, xp, xn))
-            logits = torch.cat([model.head(ea, ep), model.head(ea, en)])
-            targets = torch.cat([torch.ones(len(ea)), torch.zeros(len(ea))]).to(device)
-            loss = (F.binary_cross_entropy_with_logits(logits, targets)
-                    + args.triplet_weight * triplet_loss(ea, ep, en))
+        extra_iter = iter(extra_train) if extra_train else None
+        for batch in tqdm(train_loader, desc=f'epoch {epoch}', leave=False):
+            if args.pair_only:
+                xa, xb, y = batch
+                loss = F.binary_cross_entropy_with_logits(
+                    clip_logits(model, xa.to(device), xb.to(device)), y.to(device))
+                n = len(y)
+            else:
+                xa, xp, xn = batch
+                ea, ep, en = (model.encoder(x.to(device)) for x in (xa, xp, xn))
+                logits = torch.cat([model.head(ea, ep), model.head(ea, en)])
+                targets = torch.cat([torch.ones(len(ea)), torch.zeros(len(ea))]).to(device)
+                loss = (F.binary_cross_entropy_with_logits(logits, targets)
+                        + args.triplet_weight * triplet_loss(ea, ep, en))
+                n = len(ea)
+            if extra_iter:
+                try:
+                    xe, xf, ye = next(extra_iter)
+                except StopIteration:
+                    extra_iter = iter(extra_train)
+                    xe, xf, ye = next(extra_iter)
+                loss = loss + args.extra_weight * F.binary_cross_entropy_with_logits(
+                    clip_logits(model, xe.to(device), xf.to(device)), ye.to(device))
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
-            total += loss.item() * len(ea)
+            total += loss.item() * n
         scheduler.step()
 
-        val_metrics = run_validation(model, val_loader, device)
-        history.append(dict(epoch=epoch, train_loss=total / len(train), **val_metrics))
+        orig_metrics = run_validation(model, val_loader, device)
+        if extra_val_loader:
+            # Model selection uses the harder (borrowing-style) validation pairs.
+            val_metrics = run_validation(model, extra_val_loader, device)
+            history.append(dict(epoch=epoch, train_loss=total / len(train),
+                                **{f'orig_{k}': v for k, v in orig_metrics.items()}, **val_metrics))
+            note = f'  (original val AUC {orig_metrics["roc_auc"]:.3f})'
+        else:
+            val_metrics = orig_metrics
+            history.append(dict(epoch=epoch, train_loss=total / len(train), **val_metrics))
+            note = ''
         print(f'epoch {epoch:3d}  loss {total / len(train):.4f}  val AUC {val_metrics["roc_auc"]:.3f}  '
-              f'val F1 {val_metrics["f1"]:.3f}')
+              f'val F1 {val_metrics["f1"]:.3f}{note}')
         if val_metrics['roc_auc'] > best_auc:
             best_auc = val_metrics['roc_auc']
             torch.save(dict(model=model.state_dict(), threshold=val_metrics['threshold'],

@@ -35,6 +35,8 @@ def main(argv=None):
     parser.add_argument('--test-dir', type=Path, default=Path('test'))
     parser.add_argument('--features', type=Path, default=Path('data/processed/features/test'))
     parser.add_argument('--out', type=Path, help='defaults to the checkpoint folder')
+    parser.add_argument('--threshold', type=float,
+                        help='decision threshold; defaults to the one chosen on validation')
     args = parser.parse_args(argv)
     out = args.out or args.checkpoint.parent
 
@@ -77,7 +79,8 @@ def main(argv=None):
 
     pair_scores = np.diag(scores)
     y = labels.label.to_numpy()
-    metrics = binary_metrics(y, pair_scores, ckpt['threshold'])
+    threshold = args.threshold if args.threshold is not None else ckpt['threshold']
+    metrics = binary_metrics(y, pair_scores, threshold)
     positives = np.where(y == 1)[0]
     # With 10 or fewer candidates every original is "in the top 10", so it is meaningless.
     metrics['recall_at_10'] = (recall_at_k(scores[positives], positives, k=10)
@@ -89,7 +92,7 @@ def main(argv=None):
         metrics[f'mean_score_{kind}'] = float(pair_scores[mask].mean())
 
     out.mkdir(parents=True, exist_ok=True)
-    labels.assign(score=pair_scores, predicted=(pair_scores >= ckpt['threshold']).astype(int))[
+    labels.assign(score=pair_scores, predicted=(pair_scores >= threshold).astype(int))[
         ['pair_id', 'label', 'kind', 'original_title', 'new_title', 'score', 'predicted']
     ].to_csv(out / 'test_scores.csv', index=False)
     (out / 'test_metrics.json').write_text(json.dumps(metrics, indent=2))
