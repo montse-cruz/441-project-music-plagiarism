@@ -12,8 +12,8 @@ Dataset clips (dataset/train_val/clips) and test clips are both 20 s; with --hop
 they give 3 overlapping windows each (with the default hop of 10: 2 windows).
 
 Usage (from the repo root; test WAVs unzipped from the release into wav/):
-    python -m src.features --wav-dir wav --out data/processed/features/test --hop 5
-    python -m src.features --wav-dir dataset/train_val/clips --out /mnt/data/features --hop 5
+    python -m src.MRT_features --wav-dir wav --out data/processed/features/test --hop 5
+    python -m src.MRT_features --wav-dir dataset/train_val/clips --out /mnt/data/features --hop 5
     (add --songs 100 to try a random subset: 100 songs per split, all their clips)
 """
 

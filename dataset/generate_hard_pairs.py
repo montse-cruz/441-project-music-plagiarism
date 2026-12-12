@@ -21,7 +21,7 @@ Everything is rendered with the same FluidSynth acoustic piano as the original d
 dataset/train_val/clips; nothing there is modified. New files go to --output
 (clips/<split>/<song>/hard_pos<k>.wav / hard_neg<k>.wav plus pairs_train.csv and
 pairs_val.csv in the same column format as train_val). Because the layout matches,
-src.features can write the new features into the SAME feature folder as the old ones.
+src.MRT_features can write the new features into the SAME feature folder as the old ones.
 
 Run from the repo root (needs libfluidsynth, e.g. apt install libfluidsynth3):
     python -m dataset.generate_hard_pairs --output /mnt/data/dataset_hard

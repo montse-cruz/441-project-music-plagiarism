@@ -11,7 +11,7 @@ Our additions:
   pitch_keyinv    pitch DTW after subtracting each clip's median pitch
   midi_intervals  DTW on the pitch intervals of the MIDI melody (top line)
   mert_cosine     cosine similarity of untrained MERT features
-                  (needs: python -m src.features --wav-dir wav
+                  (needs: python -m src.MRT_features --wav-dir wav
                    --out data/processed/features/test --hop 5)
 
 Thresholds. The paper tunes each baseline's threshold on the evaluated data,
@@ -162,7 +162,7 @@ def main(argv=None):
     rows, pair_scores = [], {}
     for method in METHODS:
         if method == 'mert_cosine' and any(c['mert'] is None for c in clips_a + clips_b):
-            print('mert_cosine: skipped (MERT test features missing; run src.features first)')
+            print('mert_cosine: skipped (MERT test features missing; run src.MRT_features first)')
             continue
         if args.no_ranking:
             scores = np.array([score_pair(method, a, b) for a, b in zip(clips_a, clips_b)])

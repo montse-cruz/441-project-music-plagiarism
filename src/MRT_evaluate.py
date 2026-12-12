@@ -1,7 +1,7 @@
 """Evaluate a trained checkpoint on our hand-made test set (test/).
 
 For each test pair, both 20 s clips are split into overlapping 10 s windows
-(features made with: python -m src.features --wav-dir wav
+(features made with: python -m src.MRT_features --wav-dir wav
  --out data/processed/features/test --hop 5). Every window of clip A is scored
 against every window of clip B and the clip score is the maximum.
 Pairs whose features are missing are skipped (so you can try a few pairs first).
@@ -12,7 +12,7 @@ Reports, with the threshold chosen on VALIDATION during training:
   new clip; is the true original in the top 10?
 
 Run (from the repo root):
-    python -m src.evaluate --checkpoint results/run/best.pt
+    python -m src.MRT_evaluate --checkpoint results/run/best.pt
 """
 
 import argparse
@@ -23,9 +23,9 @@ import numpy as np
 import pandas as pd
 import torch
 
-from src.features import load_features
+from src.MRT_features import load_features
 from src.metrics import binary_metrics, recall_at_k
-from src.model import MelodySimilarityModel
+from src.MRT_model import MelodySimilarityModel
 
 
 def main(argv=None):

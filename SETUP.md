@@ -184,19 +184,19 @@ dataset/                POP909 training pairs and the scripts that generate them
   generate_balanced_pairs.py      pairs WITHOUT the register / note-count shortcuts (use this one)
 data/processed/         generated pairs, features, chroma (NOT on GitHub, regenerate locally)
 
-src/chroma.py           WAV -> GPU chroma features (200 frames x 12 pitch classes per 20 s clip)
-src/align_model.py      alignment model: 12-key similarity images + a small CNN   [final approach]
-src/train_align.py      trains the alignment model and evaluates it on the test set
-src/baselines.py        training-free baselines (DTW, MERT cosine) on the test set
-src/metrics.py          metric helpers shared by the scripts
-src/report.py           train / validation / test error of a checkpoint, side by side
+src/chroma.py               WAV -> GPU chroma features (200 frames x 12 pitch classes per 20 s clip)
+src/align_model.py          alignment model: 12-key similarity images + a small CNN   [final approach]
+src/train_align.py          trains the alignment model and evaluates it on the test set
+src/baselines.py            training-free baselines (DTW, MERT cosine) on the test set
+src/metrics.py              metric helpers shared by the scripts
+# MRT_* = the earlier MERT pipeline (not used by the final alignment model)
+src/MRT_features.py         WAV -> cached MERT features                                [earlier approach]
+src/MRT_pack_features.py    packs MERT feature files into one fast memory-mapped file
+src/MRT_model.py            pooled-vector similarity model on MERT features
+src/MRT_train.py            training loop for that model
+src/MRT_evaluate.py         evaluates that model on the test set
+src/MRT_report.py           train / validation / test error of an MRT_ checkpoint
 
-src/features.py         WAV -> cached MERT features                                [earlier approach]
-src/pack_features.py    packs MERT feature files into one fast memory-mapped file
-src/model.py            pooled-vector similarity model on MERT features
-src/train.py            training loop for that model
-src/evaluate.py         evaluates that model on the test set
-src/data.py             old MelodySim-style generator (Slakh + POP909); no longer used
 results/                metrics and plots we want to keep
 ```
 
@@ -246,7 +246,7 @@ checkpoint `best.pt` is not pushed to GitHub. The trained model needs no MERT fe
 
 ```bash
 # MERT features of the test set are needed for the MERT-cosine baseline
-python -m src.features --wav-dir wav --out data/processed/features/test --hop 5
+python -m src.MRT_features --wav-dir wav --out data/processed/features/test --hop 5
 python -m src.baselines
 ```
 
@@ -254,22 +254,22 @@ python -m src.baselines
 
 ```bash
 # MERT features of the training clips (try --songs 100 first; the full set is ~8 GB)
-python -m src.features --wav-dir dataset/train_val/clips --out data/processed/features/train --hop 5
-python -m src.train --dataset dataset/train_val --features data/processed/features/train --out results/run1
-python -m src.evaluate --checkpoint results/run1/best.pt
+python -m src.MRT_features --wav-dir dataset/train_val/clips --out data/processed/features/train --hop 5
+python -m src.MRT_train --dataset dataset/train_val --features data/processed/features/train --out results/run1
+python -m src.MRT_evaluate --checkpoint results/run1/best.pt
 ```
 Optional, for the shortcut-free pairs: extract their features into the same folder
 (`--wav-dir data/processed/balanced/clips`), then pack them for fast loading and train with
 `--pair-only`:
 ```bash
-python -m src.pack_features --features data/processed/features/train --pattern "bal_*.pt" --out data/processed/packed_balanced
-python -m src.train --dataset data/processed/balanced --features data/processed/packed_balanced \
+python -m src.MRT_pack_features --features data/processed/features/train --pattern "bal_*.pt" --out data/processed/packed_balanced
+python -m src.MRT_train --dataset data/processed/balanced --features data/processed/packed_balanced \
     --pair-only --workers 4 --out results/run2
 ```
-`python -m src.report --checkpoint results/run1/best.pt --features data/processed/features/train --test-features data/processed/features/test`
+`python -m src.MRT_report --checkpoint results/run1/best.pt --features data/processed/features/train --test-features data/processed/features/test`
 prints train / validation / test error rates side by side.
 
-Try small first: add `--limit 12` to the generators, `--songs 20` to `src.features`.
+Try small first: add `--limit 12` to the generators, `--songs 20` to `src.MRT_features`.
 
 ## Troubleshooting
 

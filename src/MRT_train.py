@@ -18,7 +18,7 @@ The checkpoint with the best validation ROC-AUC is kept, together with the
 F1-optimal threshold chosen on validation (evaluate.py reuses it on test).
 
 Run (from the repo root):
-    python -m src.train --dataset dataset/train_val \\
+    python -m src.MRT_train --dataset dataset/train_val \\
         --features /mnt/data/features --epochs 30
 """
 
@@ -34,9 +34,9 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
 
-from src.features import load_features
+from src.MRT_features import load_features
 from src.metrics import best_f1_threshold, binary_metrics
-from src.model import MelodySimilarityModel
+from src.MRT_model import MelodySimilarityModel
 
 
 def song_groups(dataset):
@@ -53,8 +53,8 @@ def song_groups(dataset):
 class FeatureStore:
     """Maps a dataset WAV path to its cached features.
 
-    `root` is either the folder written by src.features (one .pt per clip, kept in a bounded
-    RAM cache) or a folder written by src.pack_features (one memory-mapped array, which the
+    `root` is either the folder written by src.MRT_features (one .pt per clip, kept in a bounded
+    RAM cache) or a folder written by src.MRT_pack_features (one memory-mapped array, which the
     operating system caches and several DataLoader workers can share)."""
 
     def __init__(self, root, max_clips=6000):
@@ -219,7 +219,7 @@ def main(argv=None):
         extra_val = PairData(pd.read_csv(args.extra_dataset / 'pairs_val.csv'), store)
         print(f'extra: {len(extra_train_set)} train pairs, {len(extra_val)} validation pairs')
         if len(extra_train_set) == 0 or len(extra_val) == 0:
-            raise ValueError('No extra pairs have features. Run src.features on the extra clips first.')
+            raise ValueError('No extra pairs have features. Run src.MRT_features on the extra clips first.')
         extra_train = DataLoader(extra_train_set, 32, shuffle=True, drop_last=True)
         extra_val_loader = DataLoader(extra_val, 32)
 

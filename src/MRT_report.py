@@ -9,7 +9,7 @@ are comparable. Error rate = 1 - accuracy = share of clip pairs classified wrong
   test        test/labels.csv                     (hand-made real borrowing pairs)
 
 Run (from the repo root):
-    python -m src.report --checkpoint /mnt/data/runs/full/best.pt \\
+    python -m src.MRT_report --checkpoint /mnt/data/runs/full/best.pt \\
         --features /mnt/data/features --test-features /mnt/data/features_test
 """
 
@@ -22,8 +22,8 @@ import torch
 from torch.utils.data import DataLoader
 
 from src.metrics import binary_metrics
-from src.model import MelodySimilarityModel
-from src.train import FeatureStore, PairData, clip_logits
+from src.MRT_model import MelodySimilarityModel
+from src.MRT_train import FeatureStore, PairData, clip_logits
 
 
 @torch.no_grad()
