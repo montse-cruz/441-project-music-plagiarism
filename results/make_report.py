@@ -1,7 +1,7 @@
 """Build the tables and figures for the report's Experiments section.
 
 Reads the saved outputs of our runs (per-pair test scores, history.csv files, baseline scores) and
-writes to results/report/:
+writes to results/figures/:
   table1_main_test.csv / .md      every method on the 141-pair test set (AUC with bootstrap 95 % interval,
                                   precision, recall, F1, error rate, Recall@10)
   table2_train_val_test_error.csv / .md   error rate on training, validation and test pairs
@@ -73,7 +73,7 @@ def main(argv=None):
     parser.add_argument('--chroma', type=Path, default=Path('/mnt/data/chroma'))
     parser.add_argument('--dataset', type=Path, default=Path('/mnt/data/dataset_balanced'))
     parser.add_argument('--analysis', type=Path, default=Path('/mnt/data/analysis'))
-    parser.add_argument('--out', type=Path, default=Path('results/report'))
+    parser.add_argument('--out', type=Path, default=Path('results/figures'))
     args = parser.parse_args(argv)
     out, runs = args.out, args.runs
     out.mkdir(parents=True, exist_ok=True)
