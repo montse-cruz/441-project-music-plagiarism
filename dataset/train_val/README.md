@@ -1,7 +1,7 @@
 # POP909 20-second melody pair dataset
 
-The implementation is [`train_val/code/generate_train_val_dataset.py`](train_val/code/generate_train_val_dataset.py). English comments mark assignment steps 1–7.
-The generated dataset is in `train_val/`.
+The implementation is [`code/generate_train_val_dataset.py`](code/generate_train_val_dataset.py). English comments mark assignment steps 1–7.
+The generated dataset is in `dataset/train_val/`.
 
 ## Contents and completed checks
 
@@ -15,7 +15,7 @@ The generated dataset is in `train_val/`.
 - No duplicate unordered pairs, no same-composition negatives, no compositions shared between train and validation.
 - Automatic validation passed, including SHA-256 checks for all 10,908 MIDI/WAV files. Human listening audit of every highlight has not been performed.
 
-`pairs_train.csv` and `pairs_val.csv` contain `clip_a`, `clip_b`, `label`, `split`, `song_a`, `song_b`, `method`. Clip paths are relative to `train_val/`.
+`pairs_train.csv` and `pairs_val.csv` contain `clip_a`, `clip_b`, `label`, `split`, `song_a`, `song_b`, `method`. Clip paths are relative to `dataset/train_val/`.
 `clips.csv`, `highlights.csv`, per-song `metadata.json`, `dataset_summary.json`, `run_manifest.json` and `validation_report.json` retain selection scores, transformation parameters, provenance and checksums.
 
 ## Downloading the data
@@ -31,10 +31,10 @@ The complete dataset folder is approximately 5.43 GB. A clone without LFS downlo
 
 ## Reproducing and validating
 
-Use Python 3.12 and install `dataset/requirements.txt`. Install the FluidSynth shared library separately.
+Run the commands below from the repository root. Use Python 3.12 and install `dataset/train_val/requirements.txt`. Install the FluidSynth shared library separately.
 
 ```sh
-python -m pip install -r dataset/requirements.txt
+python -m pip install -r dataset/train_val/requirements.txt
 python dataset/train_val/code/generate_train_val_dataset.py --soundfont dataset/train_val/assets/FluidR3_GM.sf2 --fluidsynth-library /path/to/libfluidsynth --workers 4
 python dataset/train_val/code/generate_train_val_dataset.py --validate-only
 ```

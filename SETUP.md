@@ -178,7 +178,7 @@ Tips to avoid conflicts:
 test/                   our test set: labels, MIDI clips, scripts used to build it
 wav/                    test WAVs from the release testset_wav.zip (NOT on GitHub)
 dataset/                POP909 training pairs and the scripts that generate them
-  train_val/            the first dataset (audio in Git LFS), see dataset/README.md
+  train_val/            the first dataset (audio in Git LFS), see dataset/train_val/README.md
     code/
       generate_train_val_dataset.py   builds dataset/train_val
       generate_hard_pairs.py          harder pairs: partial overlap, any key, hard negatives
