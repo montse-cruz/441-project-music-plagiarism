@@ -144,7 +144,7 @@ The scripts use the GPU automatically when it is available.
 ## 11. (Only to regenerate training pairs) Install FluidSynth
 
 Training pairs are rendered to audio with FluidSynth. You only need it to run
-`dataset/generate_*.py`; you do not need it to train or evaluate if you already have the pairs.
+`dataset/train_val/code/generate_*.py`; you do not need it to train or evaluate if you already have the pairs.
 - **Linux:** `sudo apt install libfluidsynth3`
 - **macOS:** `brew install fluid-synth`
 - **Windows:** hard to set up; generate the pairs on a Linux machine, or ask the repo owner for the
@@ -179,9 +179,10 @@ test/                   our test set: labels, MIDI clips, scripts used to build 
 wav/                    test WAVs from the release testset_wav.zip (NOT on GitHub)
 dataset/                POP909 training pairs and the scripts that generate them
   train_val/            the first dataset (audio in Git LFS), see dataset/README.md
-  generate_train_val_dataset.py   builds dataset/train_val
-  generate_hard_pairs.py          harder pairs: partial overlap, any key, hard negatives
-  generate_balanced_pairs.py      pairs WITHOUT the register / note-count shortcuts (use this one)
+    code/
+      generate_train_val_dataset.py   builds dataset/train_val
+      generate_hard_pairs.py          harder pairs: partial overlap, any key, hard negatives
+      generate_balanced_pairs.py      pairs WITHOUT the register / note-count shortcuts (use this one)
 data/processed/         generated pairs, features, chroma (NOT on GitHub, regenerate locally)
 
 src/chroma.py               WAV -> GPU chroma features (200 frames x 12 pitch classes per 20 s clip)
@@ -201,7 +202,7 @@ results/                metrics and plots we want to keep
 ```
 
 Run scripts from the project root folder with `python -m src.<name>` (or
-`python -m dataset.<name>`) so that imports between files work. Every script explains its
+`python -m dataset.train_val.code.<name>`) so that imports between files work. Every script explains its
 options with `--help`.
 
 ## What we found, in one paragraph
@@ -228,7 +229,7 @@ CNN) trained on the shortcut-free pairs scores **test AUC 0.982, F1 0.94, error 
 ```bash
 # 1. Training pairs without shortcuts (needs FluidSynth, step 11; ~15 min; ~16 000 clips).
 #    Skip this if you were given the generated folder.
-python -m dataset.generate_balanced_pairs --output data/processed/balanced
+python -m dataset.train_val.code.generate_balanced_pairs --output data/processed/balanced
 
 # 2. Chroma features: the test set and the training clips (GPU, a few minutes in total)
 python -m src.chroma --wav-dir wav --out data/processed/chroma/test.pt

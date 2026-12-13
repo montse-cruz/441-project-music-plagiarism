@@ -1,6 +1,6 @@
 # POP909 20-second melody pair dataset
 
-The implementation is `generate_train_val_dataset.py`. English comments mark assignment steps 1–7.
+The implementation is [`train_val/code/generate_train_val_dataset.py`](train_val/code/generate_train_val_dataset.py). English comments mark assignment steps 1–7.
 The generated dataset is in `train_val/`.
 
 ## Contents and completed checks
@@ -35,8 +35,8 @@ Use Python 3.12 and install `dataset/requirements.txt`. Install the FluidSynth s
 
 ```sh
 python -m pip install -r dataset/requirements.txt
-python dataset/generate_train_val_dataset.py --soundfont dataset/train_val/assets/FluidR3_GM.sf2 --fluidsynth-library /path/to/libfluidsynth --workers 4
-python dataset/generate_train_val_dataset.py --validate-only
+python dataset/train_val/code/generate_train_val_dataset.py --soundfont dataset/train_val/assets/FluidR3_GM.sf2 --fluidsynth-library /path/to/libfluidsynth --workers 4
+python dataset/train_val/code/generate_train_val_dataset.py --validate-only
 ```
 
 The default output directory is `dataset/train_val`. The builder verifies the source archive and SoundFont and resumes completed, checksum-verified song outputs.

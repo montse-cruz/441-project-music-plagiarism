@@ -29,8 +29,8 @@ The script prints the AUC of |register difference| and |note-count difference| o
 (should be close to 0.5).
 
 Run from the repo root (needs libfluidsynth):
-    python -m dataset.generate_balanced_pairs --output /mnt/data/dataset_balanced
-    python -m dataset.generate_balanced_pairs --output /tmp/bal --limit 12     # smoke test
+    python -m dataset.train_val.code.generate_balanced_pairs --output /mnt/data/dataset_balanced
+    python -m dataset.train_val.code.generate_balanced_pairs --output /tmp/bal --limit 12     # smoke test
 """
 
 import argparse
@@ -44,8 +44,8 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from dataset.generate_hard_pairs import SEED, SOURCE, cosine, compose, make_segment, trigrams
-from dataset.generate_train_val_dataset import SAMPLE_RATE, PianoRenderer
+from dataset.train_val.code.generate_hard_pairs import SEED, SOURCE, cosine, compose, make_segment, trigrams
+from dataset.train_val.code.generate_train_val_dataset import SAMPLE_RATE, PianoRenderer
 
 VARIANTS = ['transpose', 'tempo', 'rhythm_jitter', 'note_delete', 'crop']
 ALL_VERSIONS = ['original'] + VARIANTS

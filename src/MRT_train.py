@@ -182,7 +182,7 @@ def main(argv=None):
     parser.add_argument('--max-songs', type=int, help='train on a random subset of songs')
     parser.add_argument('--extra-dataset', type=Path,
                         help='folder with more pairs_train.csv / pairs_val.csv (e.g. from '
-                             'dataset/generate_hard_pairs.py). Its train pairs add a BCE loss on '
+                             'dataset/train_val/code/generate_hard_pairs.py). Its train pairs add a BCE loss on '
                              'clip-level scores; the best epoch is chosen on ITS validation pairs.')
     parser.add_argument('--extra-weight', type=float, default=1.0)
     parser.add_argument('--pair-only', action='store_true',

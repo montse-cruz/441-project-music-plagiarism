@@ -5,11 +5,11 @@ Install with: python -m pip install numpy scipy pretty_midi soundfile
 Requires the FluidSynth shared library and the FluidR3_GM SoundFont.
 
 Run:
-    python dataset/generate_train_val_dataset.py --soundfont /path/FluidR3_GM.sf2 \\
+    python dataset/train_val/code/generate_train_val_dataset.py --soundfont /path/FluidR3_GM.sf2 \\
         --fluidsynth-library /path/libfluidsynth.dylib --workers 4
 
 Validate existing data without synthesis:
-    python dataset/generate_train_val_dataset.py --validate-only
+    python dataset/train_val/code/generate_train_val_dataset.py --validate-only
 
 The default output is dataset/train_val. All output paths in CSV are
 relative to that folder. A pair row contains clip_a, clip_b, label and split.
@@ -543,7 +543,7 @@ def validate_dataset(output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=Path(__file__).parent/'train_val')
+    parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--pop-zip', type=Path)
     parser.add_argument('--soundfont', type=Path, help='Defaults to OUTPUT/assets/FluidR3_GM.sf2')
     parser.add_argument('--validate-only', action='store_true', help='Verify existing files without generating audio')

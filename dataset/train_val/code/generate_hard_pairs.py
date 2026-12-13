@@ -24,8 +24,8 @@ pairs_val.csv in the same column format as train_val). Because the layout matche
 src.MRT_features can write the new features into the SAME feature folder as the old ones.
 
 Run from the repo root (needs libfluidsynth, e.g. apt install libfluidsynth3):
-    python -m dataset.generate_hard_pairs --output /mnt/data/dataset_hard
-    python -m dataset.generate_hard_pairs --output /tmp/hard_test --limit 12   # smoke test
+    python -m dataset.train_val.code.generate_hard_pairs --output /mnt/data/dataset_hard
+    python -m dataset.train_val.code.generate_hard_pairs --output /tmp/hard_test --limit 12   # smoke test
 """
 
 import argparse
@@ -40,9 +40,9 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from dataset.generate_train_val_dataset import SAMPLE_RATE, SECONDS, PianoRenderer
+from dataset.train_val.code.generate_train_val_dataset import SAMPLE_RATE, SECONDS, PianoRenderer
 
-SOURCE = Path(__file__).parent / 'train_val'
+SOURCE = Path(__file__).resolve().parents[1]
 SEED = 441
 POS_PER_SONG = 4
 NEG_PER_SONG = 4
