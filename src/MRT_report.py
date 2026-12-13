@@ -3,8 +3,8 @@
 The same model and the same decision threshold are applied to every set, so the numbers
 are comparable. Error rate = 1 - accuracy = share of clip pairs classified wrongly.
 
-  train       train_val/train_val/pairs_train.csv   (what the model learned from)
-  validation  train_val/train_val/pairs_val.csv     (used to pick the epoch / threshold)
+  train       dataset/train_val/pairs_train.csv   (what the model learned from)
+  validation  dataset/train_val/pairs_val.csv     (used to pick the epoch / threshold)
   extra       <extra-dataset>/pairs_{train,val}.csv, if given (borrowing-style pairs)
   test        test/labels.csv                     (hand-made real borrowing pairs)
 
@@ -40,7 +40,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--checkpoint', type=Path, required=True)
-    parser.add_argument('--dataset', type=Path, default=Path('train_val/train_val'))
+    parser.add_argument('--dataset', type=Path, default=Path('dataset/train_val'))
     parser.add_argument('--features', type=Path, required=True)
     parser.add_argument('--extra-dataset', type=Path)
     parser.add_argument('--test-dir', type=Path, default=Path('test'))

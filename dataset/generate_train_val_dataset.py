@@ -5,13 +5,13 @@ Install with: python -m pip install numpy scipy pretty_midi soundfile
 Requires the FluidSynth shared library and the FluidR3_GM SoundFont.
 
 Run:
-    python train_val/generate_train_val_dataset.py --soundfont /path/FluidR3_GM.sf2 \\
+    python dataset/generate_train_val_dataset.py --soundfont /path/FluidR3_GM.sf2 \\
         --fluidsynth-library /path/libfluidsynth.dylib --workers 4
 
 Validate existing data without synthesis:
-    python train_val/generate_train_val_dataset.py --validate-only
+    python dataset/generate_train_val_dataset.py --validate-only
 
-The default output is train_val/train_val. All output paths in CSV are
+The default output is dataset/train_val. All output paths in CSV are
 relative to that folder. A pair row contains clip_a, clip_b, label and split.
 Label 1 means same-source synthetic variation, 0 means different source songs.
 These labels do not establish legal infringement. No pair-dependent alignment

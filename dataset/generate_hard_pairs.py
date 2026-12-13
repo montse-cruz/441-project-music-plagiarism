@@ -1,6 +1,6 @@
 """Harder training pairs that look more like the real melody-borrowing test set.
 
-train_val/train_val has one kind of positive: the whole 20 s melody with ONE small edit
+dataset/train_val has one kind of positive: the whole 20 s melody with ONE small edit
 (<=4 semitones, +-4-10 % tempo, ...). Real borrowing (test/) is different: only a few
 seconds are shared, the key can differ by any amount, several things change at once, and
 the "hard" negatives are the most similar of several unrelated songs.
@@ -18,14 +18,14 @@ For every song A (split kept as in train_val) this script writes new 20 s clips 
 
 Everything is rendered with the same FluidSynth acoustic piano as the original dataset
 (reusing its PianoRenderer). The source clips and metadata are read from
-train_val/train_val/clips; nothing there is modified. New files go to --output
+dataset/train_val/clips; nothing there is modified. New files go to --output
 (clips/<split>/<song>/hard_pos<k>.wav / hard_neg<k>.wav plus pairs_train.csv and
 pairs_val.csv in the same column format as train_val). Because the layout matches,
 src.MRT_features can write the new features into the SAME feature folder as the old ones.
 
 Run from the repo root (needs libfluidsynth, e.g. apt install libfluidsynth3):
-    python -m train_val.generate_hard_pairs --output /mnt/data/dataset_hard
-    python -m train_val.generate_hard_pairs --output /tmp/hard_test --limit 12   # smoke test
+    python -m dataset.generate_hard_pairs --output /mnt/data/dataset_hard
+    python -m dataset.generate_hard_pairs --output /tmp/hard_test --limit 12   # smoke test
 """
 
 import argparse
@@ -40,7 +40,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from train_val.generate_train_val_dataset import SAMPLE_RATE, SECONDS, PianoRenderer
+from dataset.generate_train_val_dataset import SAMPLE_RATE, SECONDS, PianoRenderer
 
 SOURCE = Path(__file__).parent / 'train_val'
 SEED = 441

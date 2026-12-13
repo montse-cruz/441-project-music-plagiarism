@@ -35,4 +35,4 @@ test/wav/
 data/build/
 
 # Transient dataset generation lock
-train_val/train_val/.build.lock
+dataset/train_val/.build.lock

@@ -31,15 +31,15 @@ The complete dataset folder is approximately 5.43 GB. A clone without LFS downlo
 
 ## Reproducing and validating
 
-Use Python 3.12 and install `train_val/requirements.txt`. Install the FluidSynth shared library separately.
+Use Python 3.12 and install `dataset/requirements.txt`. Install the FluidSynth shared library separately.
 
 ```sh
-python -m pip install -r train_val/requirements.txt
-python train_val/generate_train_val_dataset.py --soundfont train_val/train_val/assets/FluidR3_GM.sf2 --fluidsynth-library /path/to/libfluidsynth --workers 4
-python train_val/generate_train_val_dataset.py --validate-only
+python -m pip install -r dataset/requirements.txt
+python dataset/generate_train_val_dataset.py --soundfont dataset/train_val/assets/FluidR3_GM.sf2 --fluidsynth-library /path/to/libfluidsynth --workers 4
+python dataset/generate_train_val_dataset.py --validate-only
 ```
 
-The default output directory is `train_val/train_val`. The builder verifies the source archive and SoundFont and resumes completed, checksum-verified song outputs.
+The default output directory is `dataset/train_val`. The builder verifies the source archive and SoundFont and resumes completed, checksum-verified song outputs.
 
 ## Method and provenance
 

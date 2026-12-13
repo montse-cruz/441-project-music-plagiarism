@@ -1,4 +1,4 @@
-train_val/train_val/assets/*.sf2 filter=lfs diff=lfs merge=lfs -text
-train_val/train_val/assets/*.zip filter=lfs diff=lfs merge=lfs -text
-train_val/train_val/**/*.wav filter=lfs diff=lfs merge=lfs -text
-train_val/train_val/**/*.mid filter=lfs diff=lfs merge=lfs -text
+dataset/train_val/assets/*.sf2 filter=lfs diff=lfs merge=lfs -text
+dataset/train_val/assets/*.zip filter=lfs diff=lfs merge=lfs -text
+dataset/train_val/**/*.wav filter=lfs diff=lfs merge=lfs -text
+dataset/train_val/**/*.mid filter=lfs diff=lfs merge=lfs -text
