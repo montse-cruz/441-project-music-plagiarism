@@ -175,9 +175,9 @@ Tips to avoid conflicts:
 ## Project structure
 
 ```
-test/                   our test set: labels, MIDI clips, scripts used to build it
 wav/                    test WAVs from the release testset_wav.zip (NOT on GitHub)
-dataset/                POP909 training pairs and the scripts that generate them
+dataset/                training, validation and test data
+  test/                 test labels, MIDI clips and generation scripts
   train_val/            the first dataset (audio in Git LFS), see dataset/train_val/README.md
     code/
       generate_train_val_dataset.py   builds dataset/train_val

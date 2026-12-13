@@ -78,7 +78,7 @@ def main(argv=None):
     out, runs = args.out, args.runs
     out.mkdir(parents=True, exist_ok=True)
 
-    labels = pd.read_csv('test/labels.csv', dtype={'pair_id': str}, encoding='utf-8-sig').set_index('pair_id')
+    labels = pd.read_csv('dataset/test/labels.csv', dtype={'pair_id': str}, encoding='utf-8-sig').set_index('pair_id')
     y = labels.label.to_numpy()
     base = pd.read_csv(runs / 'baselines/baseline_scores.csv', dtype={'pair_id': str}).set_index('pair_id')
     scores = {ALIGN: read_scores(runs / 'align/test_scores.csv'),

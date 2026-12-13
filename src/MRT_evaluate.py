@@ -1,4 +1,4 @@
-"""Evaluate a trained checkpoint on our hand-made test set (test/).
+"""Evaluate a trained checkpoint on our hand-made test set (dataset/test/).
 
 For each test pair, both 20 s clips are split into overlapping 10 s windows
 (features made with: python -m src.MRT_features --wav-dir wav
@@ -32,7 +32,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--checkpoint', type=Path, required=True)
-    parser.add_argument('--test-dir', type=Path, default=Path('test'))
+    parser.add_argument('--test-dir', type=Path, default=Path('dataset/test'))
     parser.add_argument('--features', type=Path, default=Path('data/processed/features/test'))
     parser.add_argument('--out', type=Path, help='defaults to the checkpoint folder')
     parser.add_argument('--threshold', type=float,

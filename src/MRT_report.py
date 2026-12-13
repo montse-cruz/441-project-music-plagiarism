@@ -6,7 +6,7 @@ are comparable. Error rate = 1 - accuracy = share of clip pairs classified wrong
   train       dataset/train_val/pairs_train.csv   (what the model learned from)
   validation  dataset/train_val/pairs_val.csv     (used to pick the epoch / threshold)
   extra       <extra-dataset>/pairs_{train,val}.csv, if given (borrowing-style pairs)
-  test        test/labels.csv                     (hand-made real borrowing pairs)
+  test        dataset/test/labels.csv                     (hand-made real borrowing pairs)
 
 Run (from the repo root):
     python -m src.MRT_report --checkpoint /mnt/data/runs/full/best.pt \\
@@ -43,7 +43,7 @@ def main(argv=None):
     parser.add_argument('--dataset', type=Path, default=Path('dataset/train_val'))
     parser.add_argument('--features', type=Path, required=True)
     parser.add_argument('--extra-dataset', type=Path)
-    parser.add_argument('--test-dir', type=Path, default=Path('test'))
+    parser.add_argument('--test-dir', type=Path, default=Path('dataset/test'))
     parser.add_argument('--test-features', type=Path, required=True)
     parser.add_argument('--threshold', type=float, help='default: the one stored in the checkpoint')
     parser.add_argument('--cache-clips', type=int, default=2000)

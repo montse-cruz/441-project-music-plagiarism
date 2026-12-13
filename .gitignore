@@ -29,7 +29,7 @@ data/processed/*
 # Test WAVs come from the GitHub release (testset_wav.zip), not the repo.
 # Unzip them into wav/ at the repo root.
 wav/
-test/wav/
+dataset/test/wav/
 
 # Training-data build workspace (src/data.py)
 data/build/

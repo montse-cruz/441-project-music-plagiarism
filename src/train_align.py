@@ -3,7 +3,7 @@
 All chroma features (src/chroma.py) are kept in GPU memory, so there is no data loading: every
 step indexes the tensors directly. Training uses the labelled pairs of --dataset (BCE loss);
 the epoch with the best validation ROC-AUC is kept, with the F1-optimal validation threshold.
-At the end the checkpoint is scored on the hand-made test set (test/labels.csv): AUC,
+At the end the checkpoint is scored on the hand-made test set (dataset/test/labels.csv): AUC,
 precision / recall / F1 / error rate at the validation threshold and at 0.5, Recall@10.
 
 Run (from the repo root):
@@ -91,7 +91,7 @@ def main(argv=None):
     parser.add_argument('--dataset', type=Path, required=True, help='folder with pairs_train.csv / pairs_val.csv')
     parser.add_argument('--chroma', type=Path, required=True, help='chroma file of the dataset clips')
     parser.add_argument('--test-chroma', type=Path, required=True)
-    parser.add_argument('--test-dir', type=Path, default=Path('test'))
+    parser.add_argument('--test-dir', type=Path, default=Path('dataset/test'))
     parser.add_argument('--out', type=Path, default=Path('results/align'))
     parser.add_argument('--epochs', type=int, default=15)
     parser.add_argument('--batch-size', type=int, default=48)

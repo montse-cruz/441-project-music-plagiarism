@@ -137,7 +137,7 @@ def load_clip(wav_root, test_dir, mert_dir, cache_dir, wav_rel, midi_rel):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--test-dir', type=Path, default=Path('test'))
+    parser.add_argument('--test-dir', type=Path, default=Path('dataset/test'))
     parser.add_argument('--wav-dir', type=Path, default=Path('wav'))
     parser.add_argument('--mert-features', type=Path, default=Path('data/processed/features/test'))
     parser.add_argument('--cache', type=Path, default=Path('data/processed/baseline_features'))

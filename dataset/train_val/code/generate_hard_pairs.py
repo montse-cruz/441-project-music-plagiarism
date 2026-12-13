@@ -1,7 +1,7 @@
 """Harder training pairs that look more like the real melody-borrowing test set.
 
 dataset/train_val has one kind of positive: the whole 20 s melody with ONE small edit
-(<=4 semitones, +-4-10 % tempo, ...). Real borrowing (test/) is different: only a few
+(<=4 semitones, +-4-10 % tempo, ...). Real borrowing (dataset/test/) is different: only a few
 seconds are shared, the key can differ by any amount, several things change at once, and
 the "hard" negatives are the most similar of several unrelated songs.
 
