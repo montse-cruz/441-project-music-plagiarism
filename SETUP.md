@@ -38,7 +38,7 @@ git config --global user.email "you@example.com"
 git lfs install
 ```
 
-**Why Git LFS?** The dataset in `dataset/train_val/` is about 5.4 GB of audio. GitHub does not
+**Why Git LFS?** The dataset in `train_val/train_val/` is about 5.4 GB of audio. GitHub does not
 accept such big files in a normal repository, so `.wav`, `.mid` and `.sf2` files are stored with
 Git LFS. In the repo they are only small text "pointers"; `git lfs pull` (step 5) downloads the
 real files. Without it the audio files contain text like `version https://git-lfs.github.com/spec/v1`.
@@ -144,7 +144,7 @@ The scripts use the GPU automatically when it is available.
 ## 11. (Only to regenerate training pairs) Install FluidSynth
 
 Training pairs are rendered to audio with FluidSynth. You only need it to run
-`dataset/generate_*.py`; you do not need it to train or evaluate if you already have the pairs.
+`train_val/generate_*.py`; you do not need it to train or evaluate if you already have the pairs.
 - **Linux:** `sudo apt install libfluidsynth3`
 - **macOS:** `brew install fluid-synth`
 - **Windows:** hard to set up; generate the pairs on a Linux machine, or ask the repo owner for the
@@ -177,9 +177,9 @@ Tips to avoid conflicts:
 ```
 test/                   our test set: labels, MIDI clips, scripts used to build it
 wav/                    test WAVs from the release testset_wav.zip (NOT on GitHub)
-dataset/                POP909 training pairs and the scripts that generate them
-  train_val/            the first dataset (audio in Git LFS), see dataset/README.md
-  generate_train_val_dataset.py   builds dataset/train_val
+train_val/                POP909 training pairs and the scripts that generate them
+  train_val/            the first dataset (audio in Git LFS), see train_val/README.md
+  generate_train_val_dataset.py   builds train_val/train_val
   generate_hard_pairs.py          harder pairs: partial overlap, any key, hard negatives
   generate_balanced_pairs.py      pairs WITHOUT the register / note-count shortcuts (use this one)
 data/processed/         generated pairs, features, chroma (NOT on GitHub, regenerate locally)
@@ -201,12 +201,12 @@ results/                metrics and plots we want to keep
 ```
 
 Run scripts from the project root folder with `python -m src.<name>` (or
-`python -m dataset.<name>`) so that imports between files work. Every script explains its
+`python -m train_val.<name>`) so that imports between files work. Every script explains its
 options with `--help`.
 
 ## What we found, in one paragraph
 
-The first training pairs (`dataset/train_val`) contain shortcuts: no positive pair differs by 5 or
+The first training pairs (`train_val/train_val`) contain shortcuts: no positive pair differs by 5 or
 more semitones in average pitch while 53 % of the negatives do, and positives have almost the same
 note count as their partner while negatives do not. A model can reach AUC about 0.9 from register
 or density alone, which is useless on real borrowing (59 % of test positives differ by 3 or more
@@ -221,14 +221,14 @@ CNN) trained on the shortcut-free pairs scores **test AUC 0.982, F1 0.94, error 
 **Data you need first**
 - Test WAVs: download `testset_wav.zip` from the repo's **Releases** page and
   put the 282 `.wav` files directly in `wav/` (e.g. `wav/001_a.wav`).
-- `dataset/train_val`: run `git lfs pull` once (step 5).
+- `train_val/train_val`: run `git lfs pull` once (step 5).
 
 ### A. Alignment model (final approach, GPU)
 
 ```bash
 # 1. Training pairs without shortcuts (needs FluidSynth, step 11; ~15 min; ~16 000 clips).
 #    Skip this if you were given the generated folder.
-python -m dataset.generate_balanced_pairs --output data/processed/balanced
+python -m train_val.generate_balanced_pairs --output data/processed/balanced
 
 # 2. Chroma features: the test set and the training clips (GPU, a few minutes in total)
 python -m src.chroma --wav-dir wav --out data/processed/chroma/test.pt
@@ -254,8 +254,8 @@ python -m src.baselines
 
 ```bash
 # MERT features of the training clips (try --songs 100 first; the full set is ~8 GB)
-python -m src.MRT_features --wav-dir dataset/train_val/clips --out data/processed/features/train --hop 5
-python -m src.MRT_train --dataset dataset/train_val --features data/processed/features/train --out results/run1
+python -m src.MRT_features --wav-dir train_val/train_val/clips --out data/processed/features/train --hop 5
+python -m src.MRT_train --dataset train_val/train_val --features data/processed/features/train --out results/run1
 python -m src.MRT_evaluate --checkpoint results/run1/best.pt
 ```
 Optional, for the shortcut-free pairs: extract their features into the same folder

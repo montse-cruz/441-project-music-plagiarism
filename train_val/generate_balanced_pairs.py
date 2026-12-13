@@ -1,6 +1,6 @@
-"""Training pairs WITHOUT the register and note-count shortcuts of dataset/train_val.
+"""Training pairs WITHOUT the register and note-count shortcuts of train_val/train_val.
 
-Problems found in dataset/train_val (see the analysis): no positive pair differs by >= 5
+Problems found in train_val/train_val (see the analysis): no positive pair differs by >= 5
 semitones in average pitch while 53 % of the negatives do, and positives have nearly the
 same note count while negatives do not. A model can reach AUC ~0.9 on those pairs by looking
 at register / density alone, which is exactly wrong for real borrowing (59 % of the test
@@ -29,8 +29,8 @@ The script prints the AUC of |register difference| and |note-count difference| o
 (should be close to 0.5).
 
 Run from the repo root (needs libfluidsynth):
-    python -m dataset.generate_balanced_pairs --output /mnt/data/dataset_balanced
-    python -m dataset.generate_balanced_pairs --output /tmp/bal --limit 12     # smoke test
+    python -m train_val.generate_balanced_pairs --output /mnt/data/dataset_balanced
+    python -m train_val.generate_balanced_pairs --output /tmp/bal --limit 12     # smoke test
 """
 
 import argparse
@@ -44,8 +44,8 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from dataset.generate_hard_pairs import SEED, SOURCE, cosine, compose, make_segment, trigrams
-from dataset.generate_train_val_dataset import SAMPLE_RATE, PianoRenderer
+from train_val.generate_hard_pairs import SEED, SOURCE, cosine, compose, make_segment, trigrams
+from train_val.generate_train_val_dataset import SAMPLE_RATE, PianoRenderer
 
 VARIANTS = ['transpose', 'tempo', 'rhythm_jitter', 'note_delete', 'crop']
 ALL_VERSIONS = ['original'] + VARIANTS

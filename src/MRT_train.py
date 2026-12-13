@@ -1,6 +1,6 @@
 """Train the melody similarity model on cached MERT features.
 
-Expects the POP909 pair dataset (dataset/train_val: pairs_train.csv and
+Expects the POP909 pair dataset (train_val/train_val: pairs_train.csv and
 pairs_val.csv with columns clip_a, clip_b, label, song_a, song_b, ...; paths look
 like clips/train/pop_412/original.wav) and the matching features from
 src/features.py (<features>/train/pop_412/original.pt: the leading "clips/" is
@@ -18,7 +18,7 @@ The checkpoint with the best validation ROC-AUC is kept, together with the
 F1-optimal threshold chosen on validation (evaluate.py reuses it on test).
 
 Run (from the repo root):
-    python -m src.MRT_train --dataset dataset/train_val \\
+    python -m src.MRT_train --dataset train_val/train_val \\
         --features /mnt/data/features --epochs 30
 """
 
@@ -182,7 +182,7 @@ def main(argv=None):
     parser.add_argument('--max-songs', type=int, help='train on a random subset of songs')
     parser.add_argument('--extra-dataset', type=Path,
                         help='folder with more pairs_train.csv / pairs_val.csv (e.g. from '
-                             'dataset/generate_hard_pairs.py). Its train pairs add a BCE loss on '
+                             'train_val/generate_hard_pairs.py). Its train pairs add a BCE loss on '
                              'clip-level scores; the best epoch is chosen on ITS validation pairs.')
     parser.add_argument('--extra-weight', type=float, default=1.0)
     parser.add_argument('--pair-only', action='store_true',
